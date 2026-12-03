@@ -32,6 +32,7 @@
 | 문서 | 내용 |
 |---|---|
 | [환경 점검](records/environment.md) | 실제 확인한 Mac/Unity/도구 버전, 미검증 항목 |
+| [STEP 01 자동 검증 결과](records/step-01-automated.md) | ✅ 컴파일 0 오류, EditMode 2/2 PASS (실제 실행) |
 
 ## 원칙
 

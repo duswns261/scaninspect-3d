@@ -5,7 +5,7 @@
 | **단계** | STEP 01 (목요일 과제, 12/4로 이월) |
 | **목적** | macOS Metal에서 점군을 실제로 그릴 수 있는지 판정하고 **Points / Quad 중 하나를 결정** |
 | **시간 제한** | Points 검증에 **최대 30분.** 초과하면 Quad로 전환 |
-| **상태** | ⬜ 미실행 |
+| **상태** | ⬜ 미실행 (A·E는 커맨드라인으로 선행 완료) |
 | **배경 지식** | [study/01 — Mesh와 점군 렌더링](../study/01-mesh-and-point-rendering.md) |
 
 > ⚠️ **이 테스트를 통과하기 전에는 UI나 분석 기능을 만들지 않는다.**
@@ -13,23 +13,19 @@
 
 ---
 
-## A. 프로젝트 열기 (최초 1회)
+## A. 프로젝트 열기
 
-제가 만든 `Assets/`와 Unity가 만드는 설정을 합쳐야 합니다.
+> ✅ **프로젝트 생성·패키지 구성·컴파일·EditMode 테스트는 커맨드라인으로 이미 완료됐다.**
+> 결과: [`records/step-01-automated.md`](../records/step-01-automated.md)
+> 임시 프로젝트를 만들어 병합하는 절차는 더 이상 필요 없다.
 
-- [ ] **A-1** Unity Hub > `New project` > 템플릿 **`3D (Built-In Render Pipeline)`**
-  - Project name: `unity-template`
-  - Location: `.../3D Project/ScanInspect3D`
-  - ⚠️ Universal 3D(URP) 아님. **Built-In** 확인
-- [ ] **A-2** 생성 후 Editor가 열리면 **그냥 닫는다**
-- [ ] **A-3** → 여기서 **Claude에게 알린다.** `ProjectSettings/`와 `Packages/`를 상위로 옮기고 임시 폴더를 삭제함
-- [ ] **A-4** Unity Hub > `Add project from disk` > **`ScanInspect3D`** 폴더 선택 > 열기
-- [ ] **A-5** 첫 import 완료까지 대기 (수 분). Console 오류 0건 확인
+- [ ] **A-1** Unity Hub > `Projects` > **`Add project from disk`**
+  → `.../3D Project/ScanInspect3D` 폴더 선택
+- [ ] **A-2** 목록에 `6000.3.30f1` 로 표시되는지 확인 후 열기
+- [ ] **A-3** 임포트 완료까지 대기. **Console 오류 0건** 확인
 
-**판정:** Console에 컴파일 오류가 없어야 한다. asmdef 3개가 인식되면
-Project 창에서 `Core`, `Runtime`, `Tests/EditMode` 폴더에 아이콘이 붙는다.
-
----
+**이미 검증된 것(다시 확인할 필요 없음):** 컴파일 성공, asmdef 3개 인식, EditMode 2/2 PASS.
+Project 창에서 `Core`, `Runtime`, `Tests/EditMode` 에 asmdef 아이콘이 보이면 정상이다.
 
 ## B. 씬과 오브젝트 구성
 
@@ -97,19 +93,18 @@ Project 창에서 `Core`, `Runtime`, `Tests/EditMode` 폴더에 아이콘이 붙
 
 ---
 
-## E. EditMode 테스트
+## E. EditMode 테스트 (재확인, 선택)
 
-- [ ] **E-1** `Window > General > Test Runner` > **`EditMode`** 탭
-- [ ] **E-2** `Run All`
+커맨드라인에서 **이미 2/2 PASS**했다. Editor GUI에서도 같은 결과가 나오는지 보고 싶다면:
 
-| 테스트 | 기대 | 결과 |
+- [ ] `Window > General > Test Runner` > **`EditMode`** 탭 > `Run All`
+
+| 테스트 | CLI 결과 | GUI 결과 |
 |---|---|---|
-| `TestAssembly_CanReference_CoreAssembly` | PASS | |
-| `CoreAssembly_DoesNotReference_UnityEngine` | PASS | |
+| `TestAssembly_CanReference_CoreAssembly` | ✅ Passed | |
+| `CoreAssembly_DoesNotReference_UnityEngine` | ✅ Passed | |
 
-실패하면 asmdef 참조 설정 문제다. 2번이 실패하면 Core에 Unity 의존성이 들어간 것이다.
-
----
+Test Runner 창의 위치와 사용법을 익혀두는 것이 목적이다. STEP 04에서 테스트가 늘어난다.
 
 ## F. 결과 기록 (필수)
 

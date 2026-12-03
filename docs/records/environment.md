@@ -42,19 +42,19 @@ Hub 설정 가이드가 **Unity 6.6 (6000.6.12f1)** 을 자동 선택했으나 �
 
 ---
 
-## 3. 미검증 — Unity Editor 실행 필요
+## 3. 검증 진행 상황
 
-아직 **단 하나도 실행하지 않았다.**
+커맨드라인(batchmode)으로 실행한 결과는 [`step-01-automated.md`](step-01-automated.md) 참조.
 
-- [ ] 프로젝트 생성 및 `ProjectSettings/ProjectVersion.txt` 실제 값 확인
-- [ ] Unity 라이선스 활성화 상태
-- [ ] Unity Test Framework 패키지 존재 여부
-- [ ] **C# 코드 컴파일 성공 여부** (asmdef 3개 포함) ← 아직 한 번도 컴파일되지 않음
-- [ ] 셰이더 컴파일 성공 여부
+- [x] 프로젝트 생성 및 `ProjectVersion.txt` = `6000.3.30f1` 확인
+- [x] 라이선스 — batchmode 동작 확인됨
+- [x] Test Framework 패키지 추가 (1.4.2)
+- [x] **C# 코드 컴파일 성공** — error CS 0건
+- [x] **EditMode 테스트 2/2 PASS**
+- [ ] 셰이더의 GPU 컴파일 (Material 생성 시 확인)
 - [ ] `InspectionScene.unity` 생성 및 Play
 - [ ] **100점 Points + Vertex Color Metal 스모크 테스트** ← STEP 01 핵심 판정
 - [ ] Points / Quad 렌더링 방식 결정
-- [ ] EditMode 테스트 2건 실행
 
 절차: [`manual-tests/MT-01`](../manual-tests/MT-01-point-render-smoke-test.md)
 

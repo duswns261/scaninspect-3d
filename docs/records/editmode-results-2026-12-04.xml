@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 21:32:27Z" end-time="2026-12-03 21:32:27Z" duration="0.0187219">
+  <test-suite type="TestSuite" id="1000" name="ScanInspect3D" fullname="ScanInspect3D" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 21:32:27Z" end-time="2026-12-03 21:32:27Z" duration="0.018722" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1004" name="ScanInspect3D.Tests.EditMode.dll" fullname="/Users/kim-yujin/Desktop/JYJ/취업 준비/3D Project/ScanInspect3D/Library/ScriptAssemblies/ScanInspect3D.Tests.EditMode.dll" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 21:32:27Z" end-time="2026-12-03 21:32:27Z" duration="0.014143" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="3810" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1005" name="ScanInspect3D" fullname="ScanInspect3D" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 21:32:27Z" end-time="2026-12-03 21:32:27Z" duration="0.013881" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1006" name="Tests" fullname="ScanInspect3D.Tests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 21:32:27Z" end-time="2026-12-03 21:32:27Z" duration="0.013770" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1007" name="EditMode" fullname="ScanInspect3D.Tests.EditMode" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 21:32:27Z" end-time="2026-12-03 21:32:27Z" duration="0.013634" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="CoreAssemblyWiringTests" fullname="ScanInspect3D.Tests.EditMode.CoreAssemblyWiringTests" classname="ScanInspect3D.Tests.EditMode.CoreAssemblyWiringTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 21:32:27Z" end-time="2026-12-03 21:32:27Z" duration="0.013142" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1003" name="CoreAssembly_DoesNotReference_UnityEngine" fullname="ScanInspect3D.Tests.EditMode.CoreAssemblyWiringTests.CoreAssembly_DoesNotReference_UnityEngine" methodname="CoreAssembly_DoesNotReference_UnityEngine" classname="ScanInspect3D.Tests.EditMode.CoreAssemblyWiringTests" runstate="Runnable" seed="117867813" result="Passed" start-time="2026-12-03 21:32:27Z" end-time="2026-12-03 21:32:27Z" duration="0.005601" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1002" name="TestAssembly_CanReference_CoreAssembly" fullname="ScanInspect3D.Tests.EditMode.CoreAssemblyWiringTests.TestAssembly_CanReference_CoreAssembly" methodname="TestAssembly_CanReference_CoreAssembly" classname="ScanInspect3D.Tests.EditMode.CoreAssemblyWiringTests" runstate="Runnable" seed="1099182683" result="Passed" start-time="2026-12-03 21:32:27Z" end-time="2026-12-03 21:32:27Z" duration="0.001386" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: /private/tmp/claude-501/s/241474831203/scratchpad/editmode-results.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

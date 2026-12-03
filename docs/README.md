@@ -25,7 +25,7 @@
 
 | 문서 | 내용 | 상태 |
 |---|---|---|
-| [MT-01 — 점 렌더링 스모크 테스트](manual-tests/MT-01-point-render-smoke-test.md) | 100점 Metal 가시성 판정, Points/Quad 결정 | **미실행** |
+| [MT-01 — 점 렌더링 스모크 테스트](manual-tests/MT-01-point-render-smoke-test.md) | 100점 Metal 가시성 판정, Points/Quad 결정 | ✅ **PASS** |
 
 ## 결과 기록 (records)
 
@@ -33,6 +33,7 @@
 |---|---|
 | [환경 점검](records/environment.md) | 실제 확인한 Mac/Unity/도구 버전, 미검증 항목 |
 | [STEP 01 자동 검증 결과](records/step-01-automated.md) | ✅ 컴파일 0 오류, EditMode 2/2 PASS (실제 실행) |
+| [MT-01 결과](records/MT-01-result.md) | ✅ Points + PSIZE 채택. Metal 점 크기 undefined 문제와 해결 |
 
 ## 원칙
 

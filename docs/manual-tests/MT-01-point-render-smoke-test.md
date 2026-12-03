@@ -5,7 +5,7 @@
 | **단계** | STEP 01 (목요일 과제, 12/4로 이월) |
 | **목적** | macOS Metal에서 점군을 실제로 그릴 수 있는지 판정하고 **Points / Quad 중 하나를 결정** |
 | **시간 제한** | Points 검증에 **최대 30분.** 초과하면 Quad로 전환 |
-| **상태** | ⬜ 미실행 (A·E는 커맨드라인으로 선행 완료) |
+| **상태** | ✅ **PASS (2026-12-04)** — 채택: `MeshTopology.Points` + `PSIZE`. 결과: [`records/MT-01-result.md`](../records/MT-01-result.md) |
 | **배경 지식** | [study/01 — Mesh와 점군 렌더링](../study/01-mesh-and-point-rendering.md) |
 
 > ⚠️ **이 테스트를 통과하기 전에는 UI나 분석 기능을 만들지 않는다.**

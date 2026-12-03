@@ -51,10 +51,10 @@ Hub 설정 가이드가 **Unity 6.6 (6000.6.12f1)** 을 자동 선택했으나 �
 - [x] Test Framework 패키지 추가 (1.4.2)
 - [x] **C# 코드 컴파일 성공** — error CS 0건
 - [x] **EditMode 테스트 2/2 PASS**
-- [ ] 셰이더의 GPU 컴파일 (Material 생성 시 확인)
-- [ ] `InspectionScene.unity` 생성 및 Play
-- [ ] **100점 Points + Vertex Color Metal 스모크 테스트** ← STEP 01 핵심 판정
-- [ ] Points / Quad 렌더링 방식 결정
+- [x] 셰이더의 GPU 컴파일 — 정상
+- [x] `InspectionScene.unity` 생성 및 Play
+- [x] **100점 Points + Vertex Color Metal 스모크 테스트** ✅ PASS
+- [x] 렌더링 방식 결정 → **Points + PSIZE**
 
 절차: [`manual-tests/MT-01`](../manual-tests/MT-01-point-render-smoke-test.md)
 
@@ -62,24 +62,23 @@ Hub 설정 가이드가 **Unity 6.6 (6000.6.12f1)** 을 자동 선택했으나 �
 
 ## 4. 스모크 테스트 판정 결과
 
-**미실행.** MT-01 수행 후 아래를 채운다.
+**✅ PASS.** 전체 기록: [`MT-01-result.md`](MT-01-result.md)
 
 | 항목 | 결과 |
 |---|---|
-| 실행 일시 | — |
-| `SystemInfo.graphicsDeviceType` | 미측정 |
-| 100점 Game View 가시성 | 미검증 |
-| 세 색상 구분 | 미검증 |
-| 카메라 이동 후 가시성 | 미검증 |
-| Console 오류 | 미검증 |
-| Points 검증 소요 시간 | — |
-| **최종 채택 방식** | **미결정** |
-| 채택 이유 | — |
-
----
+| 실행 일시 | 2026-12-04 06:57 |
+| `SystemInfo.graphicsDeviceType` | **Metal** |
+| GPU | **Apple M2 Max** |
+| 100점 Game View 가시성 | ✅ 10×10 격자 |
+| 세 색상 구분 | ✅ 녹색 / 주황 / 빨강 |
+| 카메라 이동 후 가시성 | ✅ |
+| Console 오류 | 0건 |
+| Points 검증 소요 시간 | 약 15분 |
+| **최종 채택 방식** | **`MeshTopology.Points` + `PSIZE`** |
+| 채택 이유 | Metal에서 `PSIZE`로 점 크기 제어가 동작함을 실측 확인. Quad 대비 정점 1/4, 빌보드 계산 불필요 |
 
 ## 5. 일정 영향
 
 STEP 01은 12/3(목) 과제였으나 Unity 설치가 12/4(금)로 넘어갔다.
-현재 **STEP 01 미완료, STEP 02 미착수** 상태다.
-계획서 v1.1의 축소 기준(P3부터 제외)을 적용할 가능성을 열어둔다.
+**2026-12-04 07:00 기준 STEP 01 완료.** 설치부터 스모크 테스트 통과까지 하루 지연으로 흡수했다.
+다음은 STEP 02(원통 Transform, 합성 점군 생성, 카메라 조작)이며 같은 날 수행해야 한다.

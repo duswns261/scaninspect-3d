@@ -1,0 +1,40 @@
+# ScanInspect 3D — 문서 인덱스
+
+문서를 네 종류로 나눈다. **읽는 것 / 직접 손으로 해보는 것 / 결과를 적는 것 / 계획**이다.
+
+| 폴더 | 성격 | 언제 쓰는가 |
+|---|---|---|
+| [`study/`](study/) | **읽어야 하는 것.** 개념 해설, 코드 해설, 수식 유도 | 작업 전 예습, 면접 전 복습 |
+| [`manual-tests/`](manual-tests/) | **손으로 직접 해야 하는 것.** Unity Editor 조작 절차와 판정 체크리스트 | Editor 앞에 앉았을 때 |
+| [`records/`](records/) | **실제 결과를 적는 것.** 실행한 것만, 실행한 그대로 | 테스트/측정 직후 |
+| [`plan/`](plan/README.md) | 계획서와 의사결정 기록 | 범위가 흔들릴 때 |
+
+`study/`는 읽고 이해하는 용도, `manual-tests/`는 Unity 앞에서 따라 하는 용도다.
+두 개가 섞이면 작업 중에 긴 설명을 읽게 되므로 일부러 분리했다.
+
+## 읽어야 하는 것 (study)
+
+| 문서 | 다루는 내용 | 관련 단계 |
+|---|---|---|
+| [01 — Mesh와 점군 렌더링](study/01-mesh-and-point-rendering.md) | GameObject/Component, Mesh = 배열 2개, Points vs Quad, Vertex Color, Index Buffer, bounds, Shader | STEP 01–02 |
+| [02 — 편차 거리 계산](study/02-deviation-distance-math.md) | 유한 원통 측면까지의 거리 유도, 공차 판정, 단위, 손계산 예제 | STEP 02–03 |
+
+> 다음 단계에서 추가 예정: `03 — 순차/병렬 처리와 성능 측정`
+
+## 손으로 해야 하는 것 (manual-tests)
+
+| 문서 | 내용 | 상태 |
+|---|---|---|
+| [MT-01 — 점 렌더링 스모크 테스트](manual-tests/MT-01-point-render-smoke-test.md) | 100점 Metal 가시성 판정, Points/Quad 결정 | **미실행** |
+
+## 결과 기록 (records)
+
+| 문서 | 내용 |
+|---|---|
+| [환경 점검](records/environment.md) | 실제 확인한 Mac/Unity/도구 버전, 미검증 항목 |
+
+## 원칙
+
+- 실행하지 않은 것을 **통과로 기록하지 않는다.** 미검증은 미검증으로 남긴다.
+- 자동 테스트(NUnit)와 수동 확인(Game View)을 **구분해서** 적는다.
+- 측정하지 않은 성능 수치를 **예시로라도 결과표에 쓰지 않는다.**

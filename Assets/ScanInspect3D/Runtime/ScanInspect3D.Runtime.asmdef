@@ -1,0 +1,16 @@
+{
+    "name": "ScanInspect3D.Runtime",
+    "rootNamespace": "ScanInspect3D.Runtime",
+    "references": [
+        "ScanInspect3D.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

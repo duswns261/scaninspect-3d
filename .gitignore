@@ -1,0 +1,64 @@
+# ── Unity (github/gitignore Unity.gitignore 기준) ──────────────────
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Asset Store / 패키지 임시
+/[Aa]ssets/AssetStoreTools*
+/[Aa]ssets/Plugins/Editor/JetBrains*
+
+# 자동 생성 IDE 프로젝트 파일 (직접 수정/커밋하지 않는다)
+.vs/
+.gradle/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Unity3D 생성 메타 파일
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Unity3D 생성 크래시 리포트
+sysinfo.txt
+
+# 빌드 산출물
+*.apk
+*.aab
+*.unitypackage
+*.app
+crashlytics-build.properties
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# 작업용 임시 폴더 (Unity Hub 신규 프로젝트 병합 시 사용)
+/unity-template/
+
+# 개인 의사결정 기록 — 저장소에 올리지 않는다.
+# 면접 대상 회사명·합격 여부·장기 커리어 전환 계획이 포함되어 있어
+# 저장소를 공개로 전환할 때 커밋 히스토리로 노출되는 것을 막는다.
+# 로컬 파일로는 그대로 유지된다.
+/docs/plan/ScanInspect3D_Project_Rationale.*

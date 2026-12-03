@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="19" result="Passed" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.0531562">
+  <test-suite type="TestSuite" id="1000" name="ScanInspect3D" fullname="ScanInspect3D" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.053156" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1025" name="ScanInspect3D.Tests.EditMode.dll" fullname="/Users/kim-yujin/Desktop/JYJ/취업 준비/3D Project/ScanInspect3D/Library/ScriptAssemblies/ScanInspect3D.Tests.EditMode.dll" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.048632" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5450" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1026" name="ScanInspect3D" fullname="ScanInspect3D" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.048429" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1027" name="Tests" fullname="ScanInspect3D.Tests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.048316" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1028" name="EditMode" fullname="ScanInspect3D.Tests.EditMode" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.048159" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="CoreAssemblyWiringTests" fullname="ScanInspect3D.Tests.EditMode.CoreAssemblyWiringTests" classname="ScanInspect3D.Tests.EditMode.CoreAssemblyWiringTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.013190" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1003" name="CoreAssembly_DoesNotReference_UnityEngine" fullname="ScanInspect3D.Tests.EditMode.CoreAssemblyWiringTests.CoreAssembly_DoesNotReference_UnityEngine" methodname="CoreAssembly_DoesNotReference_UnityEngine" classname="ScanInspect3D.Tests.EditMode.CoreAssemblyWiringTests" runstate="Runnable" seed="724757957" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.005829" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1002" name="TestAssembly_CanReference_CoreAssembly" fullname="ScanInspect3D.Tests.EditMode.CoreAssemblyWiringTests.TestAssembly_CanReference_CoreAssembly" methodname="TestAssembly_CanReference_CoreAssembly" classname="ScanInspect3D.Tests.EditMode.CoreAssemblyWiringTests" runstate="Runnable" seed="2044891159" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.001411" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1004" name="ScanPointGeneratorTests" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.034425" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1015" name="AllGeneratedPoints_AreFinite" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.AllGeneratedPoints_AreFinite" methodname="AllGeneratedPoints_AreFinite" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" seed="2071043595" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.001641" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1023" name="CylinderSurface_WithInvalidRadius_Throws" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.CylinderSurface_WithInvalidRadius_Throws" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.001641" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1019" name="CylinderSurface_WithInvalidRadius_Throws(0.0d)" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.CylinderSurface_WithInvalidRadius_Throws(0.0d)" methodname="CylinderSurface_WithInvalidRadius_Throws" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" seed="1376241390" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.001100" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1020" name="CylinderSurface_WithInvalidRadius_Throws(-5.0d)" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.CylinderSurface_WithInvalidRadius_Throws(-5.0d)" methodname="CylinderSurface_WithInvalidRadius_Throws" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" seed="664505365" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.000035" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1021" name="CylinderSurface_WithInvalidRadius_Throws(double.NaN)" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.CylinderSurface_WithInvalidRadius_Throws(double.NaN)" methodname="CylinderSurface_WithInvalidRadius_Throws" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" seed="137295467" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.000037" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1022" name="CylinderSurface_WithInvalidRadius_Throws(double.PositiveInfinity)" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.CylinderSurface_WithInvalidRadius_Throws(double.PositiveInfinity)" methodname="CylinderSurface_WithInvalidRadius_Throws" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" seed="914580219" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.000029" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1006" name="DifferentSeed_ProducesDifferentPoints" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.DifferentSeed_ProducesDifferentPoints" methodname="DifferentSeed_ProducesDifferentPoints" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" seed="1931250324" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.000668" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1007" name="Generate_ProducesAllThreeRegions" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.Generate_ProducesAllThreeRegions" methodname="Generate_ProducesAllThreeRegions" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" seed="1138546432" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.000958" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1018" name="Generate_WithNonPositiveCount_Throws" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.Generate_WithNonPositiveCount_Throws" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.000601" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1016" name="Generate_WithNonPositiveCount_Throws(0)" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.Generate_WithNonPositiveCount_Throws(0)" methodname="Generate_WithNonPositiveCount_Throws" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" seed="1016005336" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.000296" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1017" name="Generate_WithNonPositiveCount_Throws(-1)" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.Generate_WithNonPositiveCount_Throws(-1)" methodname="Generate_WithNonPositiveCount_Throws" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" seed="1256413676" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.000028" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1008" name="Generate_WithThreePoints_StillCoversAllRegions" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.Generate_WithThreePoints_StillCoversAllRegions" methodname="Generate_WithThreePoints_StillCoversAllRegions" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" seed="708045137" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.001543" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1013" name="GeneratedPoint_LiesAtExpectedRadius" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.GeneratedPoint_LiesAtExpectedRadius" methodname="GeneratedPoint_LiesAtExpectedRadius" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" seed="1422049543" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.001849" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1014" name="GeneratedPoints_StayWithinAxialRange" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.GeneratedPoints_StayWithinAxialRange" methodname="GeneratedPoints_StayWithinAxialRange" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" seed="1328357682" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.001686" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1024" name="Generator_WithImpossibleRatios_Throws" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.Generator_WithImpossibleRatios_Throws" methodname="Generator_WithImpossibleRatios_Throws" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" seed="247344035" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.000118" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1012" name="RadialOffset_StaysWithinDesignedRange" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.RadialOffset_StaysWithinDesignedRange" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.016051" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1009" name="RadialOffset_StaysWithinDesignedRange(Nominal,0.0d,1.0d)" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.RadialOffset_StaysWithinDesignedRange(Nominal,0.0d,1.0d)" methodname="RadialOffset_StaysWithinDesignedRange" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" seed="2022308542" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.010875" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1010" name="RadialOffset_StaysWithinDesignedRange(NearTolerance,4.2d,4.8d)" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.RadialOffset_StaysWithinDesignedRange(NearTolerance,4.2d,4.8d)" methodname="RadialOffset_StaysWithinDesignedRange" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" seed="1899683333" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.001970" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1011" name="RadialOffset_StaysWithinDesignedRange(OutOfTolerance,11.0d,13.0d)" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.RadialOffset_StaysWithinDesignedRange(OutOfTolerance,11.0d,13.0d)" methodname="RadialOffset_StaysWithinDesignedRange" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" seed="1272551783" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.002893" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1005" name="SameSeed_ProducesIdenticalPoints" fullname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests.SameSeed_ProducesIdenticalPoints" methodname="SameSeed_ProducesIdenticalPoints" classname="ScanInspect3D.Tests.EditMode.ScanPointGeneratorTests" runstate="Runnable" seed="1963833559" result="Passed" start-time="2026-12-03 22:14:36Z" end-time="2026-12-03 22:14:36Z" duration="0.004263" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: /private/tmp/claude-501/s/241474831203/scratchpad/step02-tests.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

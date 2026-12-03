@@ -47,6 +47,33 @@ CoreAssemblyWiringTests.cs(3,7): error CS0246:
 | `com.unity.ide.visualstudio` | 2.0.22 | VS Code 연동 |
 | `com.unity.ugui` | 2.0.0 | Canvas + TextMeshPro (STEP 03 HUD 대비 선반영) |
 
+## 2-1. 패키지 정리 ✅
+
+Editor GUI로 프로젝트를 처음 열자 Unity가 **기본 패키지 세트를 자동으로 추가**했다
+(CLI로 넣은 3개 → 13개). 그중 `com.unity.purchasing 4.15.1`이 Package Manager에
+deprecated 경고를 띄웠다(Unity IAP 4는 2026-06-08 지원 종료).
+
+경고 자체는 컴파일이나 실행을 막지 않지만, **이 프로젝트와 무관한 패키지 10개**를 제거했다.
+Console을 깨끗하게 유지해야 진짜 문제가 눈에 띄고, 저장소에 인앱 결제 패키지가
+들어 있을 이유가 없다.
+
+제거: `purchasing`, `analytics`, `collab-proxy`, `timeline`, `ai.navigation`,
+`multiplayer.center`, `2d.sprite`, `2d.tilemap`, `ide.rider`, `xr.legacyinputhelpers`
+
+최종 구성:
+
+| 패키지 | 버전 | 용도 |
+|---|---|---|
+| `com.unity.test-framework` | **1.6.0** | NUnit EditMode 테스트 |
+| `com.unity.ide.visualstudio` | **2.0.26** | VS Code 연동 |
+| `com.unity.ugui` | 2.0.0 | Canvas + TextMeshPro (STEP 03 HUD) |
+| `com.unity.modules.*` | 34개 | 엔진 내장 모듈. 제거 대상 아님 |
+
+> 버전이 CLI 설치 시점(1.4.2 / 2.0.22)보다 올라갔다. Editor가 자기 버전에 맞게 갱신한 것이며,
+> 갱신 후에도 테스트는 그대로 통과했다.
+
+정리 후 재임포트 로그: `purchasing` 0건, `deprecated` 0건, `error CS` 0건.
+
 ## 3. 컴파일 ✅
 
 ```
@@ -84,7 +111,7 @@ total=2  passed=2  failed=0  skipped=0  result=Passed  duration=0.0187s
 batchmode에는 화면이 없으므로 아래는 **사람이 직접 봐야 한다.**
 
 - [ ] 셰이더가 GPU에서 실제로 컴파일되는가 (Material 생성 시 확인)
-- [ ] `GraphicsDeviceType`이 Metal인가
+- [x] ~~`GraphicsDeviceType`이 Metal인가~~ → Editor 타이틀바에 `<Metal>` 표시 확인 (2026-12-04)
 - [ ] **Game View에서 점 100개가 보이는가**
 - [ ] 세 색상(🟢🟠🔴)이 구분되는가
 - [ ] 카메라 이동 후에도 보이는가

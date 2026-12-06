@@ -41,8 +41,17 @@ namespace ScanInspect3D.Runtime.Controllers
         private CylinderSurface _surface;
         private ScanPoint[] _points;
 
-        /// <summary>현재 생성된 점군 (mm, Core 좌표). STEP 03 의 분석 입력이 된다.</summary>
+        /// <summary>현재 생성된 점군 (mm, Core 좌표). 분석의 입력이 된다.</summary>
         public ScanPoint[] Points => _points;
+
+        /// <summary>설계 반지름 (mm). 분석도 같은 값을 써야 한다.</summary>
+        public double RadiusMm => radiusMm;
+
+        /// <summary>설계 길이 (mm).</summary>
+        public double LengthMm => lengthMm;
+
+        /// <summary>점군이 다시 생성될 때 알린다. 분석 결과를 무효화하는 데 쓴다.</summary>
+        public event System.Action PointsRegenerated;
 
         private void Start()
         {
@@ -123,6 +132,8 @@ namespace ScanInspect3D.Runtime.Controllers
                 $"[ScanScene] {_points.Length:N0} points | surface={_surface} | seed={seed} | " +
                 $"generate={generateMs:F1}ms upload={sw.Elapsed.TotalMilliseconds:F1}ms " +
                 $"(구간 색상 — 실제 편차 계산 아님)");
+
+            PointsRegenerated?.Invoke();
         }
 
         private Color32 ColorOf(ScanRegion region)

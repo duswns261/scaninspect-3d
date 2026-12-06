@@ -18,8 +18,9 @@
 |---|---|---|
 | [01 — Mesh와 점군 렌더링](study/01-mesh-and-point-rendering.md) | GameObject/Component, Mesh = 배열 2개, Points vs Quad, Vertex Color, Index Buffer, bounds, Shader | STEP 01–02 |
 | [02 — 편차 거리 계산](study/02-deviation-distance-math.md) | 유한 원통 측면까지의 거리 유도, 공차 판정, 단위, 손계산 예제 | STEP 02–03 |
+| [03 — 순차/병렬 처리와 결정성](study/03-concurrency-and-determinism.md) | Parallel.For 안전 조건, 부동소수점 결합법칙, 스레드 경계, 비트 단위 동등성, 교차 검증 | STEP 03 |
 
-> 다음 단계에서 추가 예정: `03 — 순차/병렬 처리와 성능 측정`
+> 다음 단계에서 추가 예정: `04 — 성능 측정 방법론`
 
 ## 손으로 해야 하는 것 (manual-tests)
 
@@ -27,6 +28,7 @@
 |---|---|---|
 | [MT-01 — 점 렌더링 스모크 테스트](manual-tests/MT-01-point-render-smoke-test.md) | 100점 Metal 가시성 판정, Points/Quad 결정 | ✅ **PASS** |
 | [MT-02 — 설계 원통 + 점군 + 카메라](manual-tests/MT-02-design-cylinder-and-point-cloud.md) | 원통 Transform, 3구간 점군, 카메라 조작, 10만 점 | ✅ **PASS** |
+| [MT-03 — 편차 분석 + 공차 판정](manual-tests/MT-03-deviation-analysis.md) | 컴포넌트 연결, HUD, 판정 색상, **순차 == 병렬**, 10만 점 | ⬜ 미실행 |
 
 ## 결과 기록 (records)
 
@@ -37,6 +39,7 @@
 | [MT-01 결과](records/MT-01-result.md) | ✅ Points + PSIZE 채택. Metal 점 크기 undefined 문제와 해결 |
 | [STEP 02 자동 검증](records/step-02-automated.md) | ✅ 컴파일 0 오류, EditMode **19/19 PASS** |
 | [MT-02 결과](records/MT-02-result.md) | ✅ 원통+점군 정합, 3구간 확인, **10만 점 달성** |
+| [STEP 03 자동 검증](records/step-03-automated.md) | ✅ 컴파일 0 오류 0 경고, EditMode **80/80 PASS**, Core 선검증 34/34 |
 
 ## 원칙
 

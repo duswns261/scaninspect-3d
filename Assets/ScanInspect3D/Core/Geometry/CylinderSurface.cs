@@ -1,4 +1,5 @@
 using System;
+using ScanInspect3D.Core.Models;
 
 namespace ScanInspect3D.Core.Geometry
 {
@@ -18,10 +19,8 @@ namespace ScanInspect3D.Core.Geometry
     ///   가장자리 원(rim)까지의 거리가 되며, 솔리드 원통까지의 거리와 다르다.
     ///   이 제약은 README 에 명시한다.
     ///
-    /// 거리 계산 <c>DistanceTo()</c> 는 STEP 03 에서 추가한다.
-    /// 지금은 파라미터 보관과 검증만 담당한다.
     /// </summary>
-    public sealed class CylinderSurface
+    public sealed class CylinderSurface : IDesignSurface
     {
         /// <summary>반지름 (mm). 양수여야 한다.</summary>
         public double Radius { get; }
@@ -46,6 +45,48 @@ namespace ScanInspect3D.Core.Geometry
 
         /// <summary>이 프로젝트의 기본 설계값: 반지름 500mm, 길이 2,000mm.</summary>
         public static CylinderSurface CreateDefault() => new CylinderSurface(500.0, 2000.0);
+
+        /// <summary>
+        /// 점에서 <b>유한 원통 측면</b>까지의 최단 거리 (mm).
+        ///
+        /// <b>유도 — 3차원 문제를 2차원으로 줄인다</b>
+        /// (1) 원통은 Y축 기준으로 회전 대칭이다. 따라서 점 p 에서 가장 가까운 표면점은
+        ///     p 와 <b>같은 각도 θ</b> 에 있다. 다른 각도로 가면 반드시 멀어진다.
+        ///     각도를 고민할 필요가 사라지므로 문제가 (r, y) 평면으로 축소된다.
+        /// (2) 그 평면에서 원통 측면은 <b>수직 선분</b> r = Radius, 0 ≤ y ≤ Length 다.
+        ///     점에서 선분까지의 거리는 직교하는 두 성분으로 분해된다.
+        ///       · 반경 방향: |r − Radius|
+        ///       · 축 방향:   y 를 [0, Length] 로 clamp 한 값과의 차이
+        ///     두 성분이 직교하므로 피타고라스로 합친다.
+        ///
+        /// <code>
+        ///   r  = √(x² + z²)
+        ///   dr = r − Radius               // 안쪽이면 음수
+        ///   dy = max(0, −y, y − Length)   // 축 범위 안이면 0
+        ///   d  = √(dr² + dy²)
+        /// </code>
+        ///
+        /// <b>unsigned distance 다.</b> dr 을 제곱하므로 안쪽/바깥쪽 방향 정보는 사라진다.
+        /// 공차 판정에는 크기만 필요하다. 방향(함몰 vs 팽창)이 필요하면
+        /// dr 의 부호를 따로 보관하면 되며, 그것은 이번 범위 밖이다.
+        ///
+        /// <b>끝단 원판(cap)은 포함하지 않는다.</b> 축 범위를 벗어난 점의 거리는
+        /// 가장자리 원(rim)까지의 거리가 된다. 예를 들어 R=500, L=2000 에서 점 (0, 2100, 0) 은
+        /// 측면 기준 약 509.9mm 이지만, cap 이 있었다면 100mm 였을 것이다.
+        /// 틀린 값이 아니라 <b>정의가 다른 값</b>이며, 이 제약은 README 에 명시한다.
+        ///
+        /// 스레드 안전: 가변 상태가 없으므로 Parallel.For 에서 동시에 호출해도 안전하다.
+        /// </summary>
+        public double DistanceTo(Point3D point)
+        {
+            double radial = Math.Sqrt(point.X * point.X + point.Z * point.Z);
+            double dr = radial - Radius;
+
+            // y 가 [0, Length] 안에 있으면 0, 벗어난 만큼만 양수가 된다.
+            double dy = Math.Max(0.0, Math.Max(-point.Y, point.Y - Length));
+
+            return Math.Sqrt(dr * dr + dy * dy);
+        }
 
         public override string ToString() =>
             $"CylinderSurface(R={Radius}mm, L={Length}mm, axis=Y, y∈[0,{Length}])";

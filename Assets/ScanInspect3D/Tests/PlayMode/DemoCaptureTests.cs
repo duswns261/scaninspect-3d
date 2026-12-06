@@ -153,10 +153,17 @@ namespace ScanInspect3D.Tests.PlayMode
                 $"설계 모드에 합격 색이 남아 있다 (설계 {shotDesign.Greenish}, 편차 {shotDeviation.Greenish}).");
             Assert.That(shotDesign.Reddish, Is.LessThan(100),
                 $"설계 모드에 불합격 색이 {shotDesign.Reddish} 픽셀 보인다.");
-            // 기준 좌표계는 모든 모드에 남아야 한다 — 파랑 계열 선.
-            // 배경을 단색으로 고정했으므로 이 수는 실제로 선 픽셀이다.
-            Assert.That(shotDesign.Bluish, Is.GreaterThan(500),
-                $"설계 모드에 기준 좌표계 선이 보이지 않는다 (파랑 {shotDesign.Bluish} 픽셀).");
+            // 기준 좌표계는 모든 모드에 남아야 한다.
+            //
+            // ⚠️ 한때 이 자리에서 Bluish 를 셌다. 그런데 설계 원통 자체가 연한
+            // 청회색이라 그 수(177,088)는 거의 전부 원통이었고, 기준선을 전부
+            // 지워도 통과하는 무의미한 단정이었다 (2026-12-06 확인).
+            // 원통과 섞이지 않는 전용 색조로 센다.
+            Assert.That(shotDesign.Cyanish, Is.GreaterThan(500),
+                $"설계 모드에 기준 좌표계 선이 보이지 않는다 (전용 색조 {shotDesign.Cyanish} 픽셀).");
+            Assert.That(shotDeviation.Cyanish, Is.GreaterThan(500),
+                $"편차 모드에 기준 좌표계 선이 없다 (전용 색조 {shotDeviation.Cyanish} 픽셀). " +
+                "기준이 화면에 없으면 편차 색은 근거 없는 주장이다.");
             Assert.That(shotDesign.Drawn, Is.LessThan(pixelTotal * 0.95),
                 "설계 모드에서 화면이 거의 전부 칠해졌다.");
 
@@ -193,11 +200,41 @@ namespace ScanInspect3D.Tests.PlayMode
                 "부호 색상 모드인데 판정 초록이 그대로 남아 있다.");
 
             Debug.Log(
-                $"[Demo] 설계 drawn={shotDesign.Drawn:N0} blue={shotDesign.Bluish:N0} | " +
+                $"[Demo] 설계 drawn={shotDesign.Drawn:N0} cyan={shotDesign.Cyanish:N0} | " +
                 $"실측 drawn={shotScan.Drawn:N0} | " +
-                $"편차 green={shotDeviation.Greenish:N0} red={shotDeviation.Reddish:N0} fail={baselineFail:N0} | " +
+                $"편차 green={shotDeviation.Greenish:N0} red={shotDeviation.Reddish:N0} " +
+                $"cyan={shotDeviation.Cyanish:N0} fail={baselineFail:N0} | " +
                 $"오차 red={shotMisaligned.Reddish:N0} fail={misalignedFail:N0} | " +
                 $"정합 red={shotAligned.Reddish:N0} fail={alignedFail:N0}");
+        }
+
+        [UnityTest]
+        public IEnumerator ReferenceFrame_ChangesPixels_EvenBehindOpaqueGeometry()
+        {
+            // 색조 분류에 기대지 않고, 기준선을 껐다 켠 두 렌더를 직접 비교한다.
+            // 중심축은 배관 내부에 있어 일반 깊이 테스트로는 한 픽셀도 바뀌지 않는다 —
+            // 오버레이 셰이더(ZTest Always)가 실제로 동작하는지는 이 비교로만 확인된다.
+            _scene.SetDisplayMode(SceneDisplayMode.Design);
+            yield return null;
+
+            ReferenceAxisView axis = _scene.ReferenceAxis;
+            Assert.That(axis, Is.Not.Null);
+
+            axis.SetVisible(false);
+            yield return null;
+            Color32[] without = RenderToArray();
+
+            axis.SetVisible(true);
+            yield return null;
+            Color32[] with = RenderToArray();
+
+            int changed = 0;
+            for (int i = 0; i < with.Length; i++)
+                if (!IsNear(with[i], without[i], 8)) changed++;
+
+            Debug.Log($"[Demo] 기준선 on/off 로 달라진 픽셀 = {changed:N0}");
+            Assert.That(changed, Is.GreaterThan(1000),
+                $"기준선을 켜도 화면이 거의 그대로다 ({changed} 픽셀) — 형상에 가려지고 있다.");
         }
 
         [UnityTest]
@@ -274,6 +311,31 @@ namespace ScanInspect3D.Tests.PlayMode
             return shot;
         }
 
+        /// <summary>현재 구도로 한 장 렌더해 픽셀 배열만 돌려준다. 파일은 남기지 않는다.</summary>
+        private Color32[] RenderToArray()
+        {
+            Mesh mesh = _points.GetComponent<MeshFilter>().sharedMesh;
+            _orbit.Fit(mesh != null && mesh.vertexCount > 0
+                ? mesh.bounds
+                : new Bounds(new Vector3(0f, 1f, 0f), new Vector3(1f, 2f, 1f)));
+            _orbit.SetYawPitch(Yaw, Pitch);
+            _cam.Render();
+
+            RenderTexture previousActive = RenderTexture.active;
+            try
+            {
+                RenderTexture.active = _rt;
+                _readback.ReadPixels(new Rect(0, 0, Width, Height), 0, 0);
+                _readback.Apply();
+            }
+            finally
+            {
+                RenderTexture.active = previousActive;
+            }
+
+            return _readback.GetPixels32();
+        }
+
         private IEnumerator RunAnalysis(AnalysisMode mode)
         {
             _analysis.Run(mode);
@@ -296,6 +358,7 @@ namespace ScanInspect3D.Tests.PlayMode
             public int Orangish;
             public int Reddish;
             public int Bluish;
+            public int Cyanish;
         }
 
         /// <summary>
@@ -314,7 +377,11 @@ namespace ScanInspect3D.Tests.PlayMode
                 if (IsNear(p, background, 12)) continue;
                 shot.Drawn++;
 
-                if (p.g > p.r && p.g > 90 && p.g > p.b) shot.Greenish++;
+                // 기준 좌표계 전용 색조를 먼저 걸러낸다. 설계 원통은 하늘빛을 받아
+                // 연한 청회색(대략 154,165,185)으로 나오므로 r < 80 에 걸리지 않는다.
+                // 분기 순서가 분류를 결정하므로 이 순서를 바꾸면 수가 달라진다.
+                if (p.r < 80 && p.g > 140 && p.b > 180) shot.Cyanish++;
+                else if (p.g > p.r && p.g > 90 && p.g > p.b) shot.Greenish++;
                 else if (p.b > p.r + 20 && p.b > 90) shot.Bluish++;
                 else if (p.r > 150 && p.g > 90 && p.b < 90) shot.Orangish++;
                 else if (p.r > 120 && p.g < 90 && p.b < 90) shot.Reddish++;

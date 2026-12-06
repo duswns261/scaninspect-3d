@@ -97,6 +97,26 @@ namespace ScanInspect3D.Runtime.Rendering
             _mesh.SetColors(colors);
         }
 
+        /// <summary>
+        /// 점군 표시를 켜고 끈다. 메시는 그대로 두고 Renderer 만 끈다 —
+        /// 표시 모드를 왕복할 때 100만 점을 다시 올리지 않기 위해서다.
+        /// </summary>
+        public void SetVisible(bool value)
+        {
+            var r = GetComponent<MeshRenderer>();
+            if (r != null) r.enabled = value;
+        }
+
+        /// <summary>점군이 화면에 그려지는 상태인가.</summary>
+        public bool IsVisible
+        {
+            get
+            {
+                var r = GetComponent<MeshRenderer>();
+                return r != null && r.enabled;
+            }
+        }
+
         /// <summary>점군을 비운다.</summary>
         public void Clear()
         {

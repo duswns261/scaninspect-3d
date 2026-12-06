@@ -32,8 +32,9 @@ namespace ScanInspect3D.Runtime.Controllers
     /// </summary>
     public sealed class AnalysisController : MonoBehaviour
     {
-        // Inspector 직렬화는 float 로 한다. Unity 의 Min/Range 속성은 int·float 에만
-        // 적용되므로 double 필드에 붙이면 슬라이더가 그려지지 않는다.
+        // Inspector 직렬화는 float 로 한다. Unity 문서는 Min/Range 속성을 int·float
+        // 기준으로 설명하므로, double 필드에 붙였을 때의 동작은 보장되지 않는다.
+        // (실제로 그려지는지는 확인하지 않았다 — 보장된 쪽을 쓴다.)
         // Core 로 넘길 때 한 번만 double 로 올린다 (단일 변환 경계).
         [Header("공차")]
         [SerializeField, Min(0.0001f)] private float toleranceMm = 5.0f;
@@ -144,12 +145,27 @@ namespace ScanInspect3D.Runtime.Controllers
         // 그대로 두면 HUD 가 옛 통계를 보여주고, 재분류가 길이 불일치 색상 배열을 만든다.
         private void Start()
         {
-            if (scanScene != null) scanScene.PointsRegenerated += InvalidateResult;
+            if (scanScene != null)
+            {
+                scanScene.PointsRegenerated += InvalidateResult;
+                scanScene.DisplayModeChanged += OnDisplayModeChanged;
+            }
         }
 
         private void OnDestroyInternal()
         {
-            if (scanScene != null) scanScene.PointsRegenerated -= InvalidateResult;
+            if (scanScene != null)
+            {
+                scanScene.PointsRegenerated -= InvalidateResult;
+                scanScene.DisplayModeChanged -= OnDisplayModeChanged;
+            }
+        }
+
+        // 표시 모드가 바뀌면 같은 결과를 다른 색으로 다시 칠한다.
+        // 거리를 다시 계산하지 않는다 — 바뀐 것은 표현뿐이다.
+        private void OnDisplayModeChanged(SceneDisplayMode mode)
+        {
+            if (LastResult != null) ApplyColors(LastResult);
         }
 
         private void InvalidateResult()
@@ -282,7 +298,14 @@ namespace ScanInspect3D.Runtime.Controllers
             var sw = Stopwatch.StartNew();
             var colors = new Color32[result.Count];
 
-            if (colorMode == DeviationColorMode.SignedDeviation)
+            // 실측 모드는 판정을 보여주지 않는 화면이다. 결과가 이미 있어도
+            // 색으로 새어 나가면 "스캐너 원본"이라는 주장이 거짓이 된다.
+            if (scanScene != null && scanScene.DisplayMode == SceneDisplayMode.Scan)
+            {
+                Color32 raw = scanScene.RawScanColor;
+                for (int i = 0; i < colors.Length; i++) colors[i] = raw;
+            }
+            else if (colorMode == DeviationColorMode.SignedDeviation)
             {
                 // 발산형(diverging) 색상: 안쪽 ← 파랑 · 0 ≈ 흰색 · 바깥쪽 → 빨강.
                 // 계측에서 "재료가 모자란가 남는가"를 한눈에 보기 위한 표현이다.

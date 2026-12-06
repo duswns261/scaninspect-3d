@@ -36,6 +36,9 @@ namespace ScanInspect3D.Tests.PlayMode
         private const int Width = 1920;
         private const int Height = 1080;
 
+        /// <summary>캡처용 단색 배경. 픽셀 집계의 기준이 되는 값이다.</summary>
+        internal static readonly Color CaptureBackground = new Color(0.07f, 0.08f, 0.10f, 1f);
+
         [UnityTest]
         public IEnumerator Capture_And_VerifyRenderedPixels_100k()
         {
@@ -85,6 +88,8 @@ namespace ScanInspect3D.Tests.PlayMode
 
             RenderTexture previousTarget = cam.targetTexture;
             RenderTexture previousActive = RenderTexture.active;
+            CameraClearFlags previousClearFlags = cam.clearFlags;
+            Color previousBackground = cam.backgroundColor;
 
             // 설계 원통은 불투명하므로 가까운 쪽 절반만 보인다. 즉 결함 영역이
             // 보이는지는 카메라 방위각에 달려 있다. 각도를 추측하지 않고 훑어서
@@ -97,6 +102,12 @@ namespace ScanInspect3D.Tests.PlayMode
                 // targetTexture 를 먼저 지정한다. Camera.aspect 가 이 해상도로 바뀌고,
                 // Fit 이 그 종횡비를 기준으로 거리를 계산해야 잘리지 않는다.
                 cam.targetTexture = rt;
+
+                // 씬 카메라는 ClearFlags = Skybox 다. 그대로 두면 하늘 그라데이션이
+                // 전부 "그려진 픽셀" 로 잡혀 Drawn 검증이 아무것도 증명하지 못한다
+                // (2026-12-06 확인). 캡처 동안만 단색 배경으로 바꾼다.
+                cam.clearFlags = CameraClearFlags.SolidColor;
+                cam.backgroundColor = CaptureBackground;
 
                 var orbit = cam.GetComponent<OrbitCameraController>();
                 Assert.That(orbit, Is.Not.Null, "OrbitCameraController 가 없다.");
@@ -136,6 +147,8 @@ namespace ScanInspect3D.Tests.PlayMode
             {
                 cam.targetTexture = previousTarget;
                 RenderTexture.active = previousActive;
+                cam.clearFlags = previousClearFlags;
+                cam.backgroundColor = previousBackground;
             }
 
             double drawnRatio = (double)best.Drawn / (Width * (double)Height);
@@ -181,7 +194,8 @@ namespace ScanInspect3D.Tests.PlayMode
         /// </summary>
         private static PixelStats Count(Color32[] pixels)
         {
-            var st = new PixelStats { Background = pixels[0] };
+            // 배경을 코너 픽셀로 추측하지 않는다. 우리가 지정한 색이 배경이다.
+            var st = new PixelStats { Background = CaptureBackground };
 
             for (int i = 0; i < pixels.Length; i++)
             {

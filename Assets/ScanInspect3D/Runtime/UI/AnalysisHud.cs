@@ -50,6 +50,23 @@ namespace ScanInspect3D.Runtime.UI
                             $"{scanScene?.LengthMm:N0} mm</color>", _label);
             GUILayout.Space(4);
 
+            // ── 표시 모드 ───────────────────────────────────────────
+            // 지금 보고 있는 것이 설계인지 실측인지 편차인지 화면에 적어 둔다.
+            // 이것이 없으면 세 모드가 "비슷한 그림 세 장"으로 보인다.
+            if (scanScene != null)
+            {
+                string modeText = scanScene.DisplayMode switch
+                {
+                    SceneDisplayMode.Design => "① 설계  <color=#9aa0a6>기준 배관과 기준 좌표계</color>",
+                    SceneDisplayMode.Scan => "② 실측  <color=#9aa0a6>스캐너 점군 (색상 판정 없음)</color>",
+                    _ => "③ 편차  <color=#9aa0a6>기준 대비 판정</color>",
+                };
+                GUILayout.Label($"<color=#7ec8ff><b>{modeText}</b></color>  " +
+                                "<color=#9aa0a6>(D)</color>", _label);
+            }
+
+            GUILayout.Space(4);
+
             // ── 점군 ────────────────────────────────────────────────
             int pointCount = scanScene != null && scanScene.Points != null
                 ? scanScene.Points.Length : 0;
@@ -130,7 +147,7 @@ namespace ScanInspect3D.Runtime.UI
             }
 
             GUILayout.Space(8);
-            GUILayout.Label("<color=#9aa0a6>1/2/3/4 점 개수 · M 설치오차 · A 정합 · V 색상</color>", _label);
+            GUILayout.Label("<color=#9aa0a6>D 표시모드 · 1/2/3/4 점 개수 · M 설치오차 · A 정합 · V 색상</color>", _label);
             GUILayout.Label("<color=#9aa0a6>C 원통 · R 리셋 · F 핏 · 우클릭 Orbit · 스크롤 Zoom</color>", _label);
 
             GUILayout.EndArea();

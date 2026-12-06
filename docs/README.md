@@ -36,7 +36,7 @@
 | [MT-01 — 점 렌더링 스모크 테스트](manual-tests/MT-01-point-render-smoke-test.md) | 100점 Metal 가시성 판정, Points/Quad 결정 | ✅ **PASS** |
 | [MT-02 — 설계 원통 + 점군 + 카메라](manual-tests/MT-02-design-cylinder-and-point-cloud.md) | 원통 Transform, 3구간 점군, 카메라 조작, 10만 점 | ✅ **PASS** |
 | [MT-03 — 편차 분석 + 공차 판정](manual-tests/MT-03-deviation-analysis.md) | 대부분 자동화됨. A절·E절은 사람이 수행 | ✅ **PASS** |
-| [MT-04 — 시연 리허설 및 사람 눈 확인](manual-tests/MT-04-demo-rehearsal.md) | HUD 가독성·구도·조작 안정성. **자동 테스트가 증명할 수 없는 것만** | ⬜ 미수행 |
+| [MT-04 — 시연 리허설 및 사람 눈 확인](manual-tests/MT-04-demo-rehearsal.md) | HUD 가독성·구도·조작 안정성. **자동 테스트가 증명할 수 없는 것만** | ✅ **PASS** |
 
 ## 결과 기록 (records)
 
@@ -52,6 +52,7 @@
 | [MT-03 결과](records/MT-03-result.md) | ✅ 배선·HUD·버튼·입력 확인. 자동 16/16 + 사람 확인 |
 | [STEP 04 자동 검증](records/step-04-automated.md) | ✅ EditMode **81/81**, PlayMode **16/16**, 계획서 T01~T08 대응표 |
 | [STEP 05 자동 검증](records/step-05-automated.md) | ✅ EditMode **112/112**, PlayMode **36/36**. 설치 오차·정합·표시 모드·100만 점. **잡은 결함 4건** |
+| [MT-04 결과](records/MT-04-result.md) | ✅ HUD·구도·조작 전체 확인, 문제 없음. **항목별이 아닌 전체 확인**임을 명시 |
 | [성능 측정 결과](records/benchmark-results.md) | ✅ 1천~100만 점, 워밍업 후 7회 중앙값, 구간 분해 (자동 생성) |
 
 ## 원칙

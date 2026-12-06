@@ -28,7 +28,7 @@
 |---|---|---|
 | [MT-01 — 점 렌더링 스모크 테스트](manual-tests/MT-01-point-render-smoke-test.md) | 100점 Metal 가시성 판정, Points/Quad 결정 | ✅ **PASS** |
 | [MT-02 — 설계 원통 + 점군 + 카메라](manual-tests/MT-02-design-cylinder-and-point-cloud.md) | 원통 Transform, 3구간 점군, 카메라 조작, 10만 점 | ✅ **PASS** |
-| [MT-03 — 편차 분석 + 공차 판정](manual-tests/MT-03-deviation-analysis.md) | 컴포넌트 연결(드래그 4번), HUD, 판정 색상, **순차 == 병렬**, 10만 점 | ⬜ 미실행 |
+| [MT-03 — 편차 분석 + 공차 판정](manual-tests/MT-03-deviation-analysis.md) | 대부분 자동화됨. 남은 사람 몫은 E절(HUD 표시·마우스 조작·구도 판단) 약 3분 | 🔶 자동 부분 PASS |
 
 ## 결과 기록 (records)
 
@@ -40,6 +40,7 @@
 | [STEP 02 자동 검증](records/step-02-automated.md) | ✅ 컴파일 0 오류, EditMode **19/19 PASS** |
 | [MT-02 결과](records/MT-02-result.md) | ✅ 원통+점군 정합, 3구간 확인, **10만 점 달성** |
 | [STEP 03 자동 검증](records/step-03-automated.md) | ✅ 컴파일 0 오류 0 경고, EditMode **80/80 PASS**, Core 선검증 34/34 |
+| [STEP 03 PlayMode 통합 검증](records/step-03-playmode.md) | ✅ PlayMode **15/15 PASS**, 스크린샷 자동 캡처 + 픽셀 검증 |
 
 ## 원칙
 

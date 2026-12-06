@@ -343,6 +343,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1763727012}
   - component: {fileID: 1763727011}
+  - component: {fileID: 1763727014}
+  - component: {fileID: 1763727013}
   m_Layer: 0
   m_Name: SceneController
   m_TagString: Untagged
@@ -393,6 +395,45 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1763727013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763727010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dfa8e771cf4640fda6324c747d04651, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ScanInspect3D.Runtime::ScanInspect3D.Runtime.UI.AnalysisHud
+  analysis: {fileID: 1763727014}
+  scanScene: {fileID: 1763727011}
+--- !u!114 &1763727014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763727010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c21397232ecf4d3896610ad5a2e7c23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ScanInspect3D.Runtime::ScanInspect3D.Runtime.Controllers.AnalysisController
+  toleranceMm: 5
+  warnFactor: 0.8
+  scanScene: {fileID: 1763727011}
+  pointCloudRenderer: {fileID: 2006161101}
+  colorPass:
+    serializedVersion: 2
+    rgba: 4283484160
+  colorNear:
+    serializedVersion: 2
+    rgba: 4278228735
+  colorFail:
+    serializedVersion: 2
+    rgba: 4280821990
 --- !u!1 &1935714181
 GameObject:
   m_ObjectHideFlags: 0

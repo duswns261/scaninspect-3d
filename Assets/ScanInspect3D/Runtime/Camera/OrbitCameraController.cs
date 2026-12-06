@@ -158,6 +158,18 @@ namespace ScanInspect3D.Runtime.CameraControl
             Fit(bounds);
         }
 
+        /// <summary>
+        /// 시선 방향을 직접 지정한다. 거리와 pivot 은 유지한다.
+        /// 자동 캡처에서 특정 결함 영역이 보이는 각도를 재현하기 위해 쓴다.
+        /// pitch 는 뒤집힘을 막기 위해 설정된 범위로 clamp 된다.
+        /// </summary>
+        public void SetYawPitch(float yawDegrees, float pitchDegrees)
+        {
+            yaw = yawDegrees;
+            pitch = Mathf.Clamp(pitchDegrees, minPitch, maxPitch);
+            ApplyTransform();
+        }
+
         /// <summary>pivot 을 외부에서 지정한다 (예: 설계 원통 중심).</summary>
         public void SetPivot(Vector3 worldPosition, bool makeHome = true)
         {

@@ -65,3 +65,7 @@ crashlytics-build.properties
 
 # 면접 대비 메모 — 회사 분석과 답변 전략이 들어 있다. 절대 공개 금지.
 /docs/plan/Interview-Prep.md
+
+# 계획서 — 저장소에는 올리지 않는다 (로컬에는 남긴다).
+# 요구사항과 단계가 적혀 있지만 공개할 이유가 없다고 판단했다.
+/docs/plan/

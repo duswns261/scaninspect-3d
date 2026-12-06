@@ -20,6 +20,11 @@
 | [02 — 편차 거리 계산](study/02-deviation-distance-math.md) | 유한 원통 측면까지의 거리 유도, 공차 판정, 단위, 손계산 예제 | STEP 02–03 |
 | [03 — 순차/병렬 처리와 결정성](study/03-concurrency-and-determinism.md) | Parallel.For 안전 조건, 부동소수점 결합법칙, 스레드 경계, 비트 단위 동등성, 교차 검증 | STEP 03 |
 
+설치 오차 추정(강체 변환, 최소자승 정규방정식, trimmed least squares, gauge freedom)은
+별도 study 문서 없이 [README §2·§6.2](../README.md) 와
+[`AlignmentEstimator`](../Assets/ScanInspect3D/Core/Analysis/AlignmentEstimator.cs) 의
+주석에 적혀 있다.
+
 측정 방법론(워밍업·중앙값·구간 분해)은 [`records/benchmark-results.md`](records/benchmark-results.md)
 상단과 [`records/step-04-automated.md`](records/step-04-automated.md) §2 에 적혀 있다.
 
@@ -44,6 +49,7 @@
 | [STEP 03 PlayMode 통합 검증](records/step-03-playmode.md) | ✅ PlayMode **15/15 PASS**, 스크린샷 자동 캡처 + 픽셀 검증 |
 | [MT-03 결과](records/MT-03-result.md) | ✅ 배선·HUD·버튼·입력 확인. 자동 16/16 + 사람 확인 |
 | [STEP 04 자동 검증](records/step-04-automated.md) | ✅ EditMode **81/81**, PlayMode **16/16**, 계획서 T01~T08 대응표 |
+| [STEP 05 자동 검증](records/step-05-automated.md) | ✅ EditMode **112/112**, PlayMode **36/36**. 설치 오차·정합·표시 모드·100만 점. **잡은 결함 4건** |
 | [성능 측정 결과](records/benchmark-results.md) | ✅ 1천~100만 점, 워밍업 후 7회 중앙값, 구간 분해 (자동 생성) |
 
 ## 원칙

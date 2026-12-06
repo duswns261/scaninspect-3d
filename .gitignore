@@ -62,3 +62,6 @@ crashlytics-build.properties
 # 저장소를 공개로 전환할 때 커밋 히스토리로 노출되는 것을 막는다.
 # 로컬 파일로는 그대로 유지된다.
 /docs/plan/ScanInspect3D_Project_Rationale.*
+
+# 면접 대비 메모 — 회사 분석과 답변 전략이 들어 있다. 절대 공개 금지.
+/docs/plan/Interview-Prep.md

@@ -5,7 +5,7 @@
 | **단계** | STEP 02 (금요일 12/4) |
 | **목적** | 설계 원통과 재현 가능한 점군이 겹쳐 보이고, 카메라 조작이 동작하는지 확인 |
 | **선행** | [MT-01 ✅ PASS](MT-01-point-render-smoke-test.md) · 코드 컴파일 0 오류 · EditMode **19/19 PASS** |
-| **상태** | ⬜ 미실행 |
+| **상태** | ✅ **PASS (2026-12-06)** — 결과: [`records/MT-02-result.md`](../records/MT-02-result.md) |
 | **배경 지식** | [study/02 §7–8](../study/02-deviation-distance-math.md) — 원통 Transform과 점군 생성 원리 |
 
 > ⚠️ **이 단계의 색상은 "생성 구간" 기준이다.** 거리를 계산해서 판정한 결과가 아니다.

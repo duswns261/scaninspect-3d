@@ -42,8 +42,10 @@ namespace ScanInspect3D.Runtime.UI
             if (analysis == null) return;
             EnsureStyles();
 
-            const float width = 360f;
-            GUILayout.BeginArea(new Rect(12, 12, width, 560), GUI.skin.box);
+            // 내용이 늘어난 만큼 폭·높이를 키웠다. _label 은 wordWrap = false 라
+            // 폭이 모자라면 줄이 조용히 잘린다 — 화면이 거짓을 말하는 또 하나의 경로다.
+            const float width = 420f;
+            GUILayout.BeginArea(new Rect(12, 12, width, 620), GUI.skin.box);
 
             GUILayout.Label("ScanInspect 3D — 시공 정합성 검증", _header);
             GUILayout.Label($"<color=#9aa0a6>설계 배관 Ø{scanScene?.RadiusMm * 2:N0} × " +
@@ -147,8 +149,11 @@ namespace ScanInspect3D.Runtime.UI
             }
 
             GUILayout.Space(8);
-            GUILayout.Label("<color=#9aa0a6>D 표시모드 · 1/2/3/4 점 개수 · M 설치오차 · A 정합 · V 색상</color>", _label);
-            GUILayout.Label("<color=#9aa0a6>C 원통 · R 리셋 · F 핏 · 우클릭 Orbit · 스크롤 Zoom</color>", _label);
+            // 한 줄에 몰아넣지 않는다. 잘리면 안내가 아니라 오해가 된다.
+            GUILayout.Label("<color=#9aa0a6>D 표시모드 · V 색상 · C 원통</color>", _label);
+            GUILayout.Label("<color=#9aa0a6>M 설치오차 · A 정합</color>", _label);
+            GUILayout.Label("<color=#9aa0a6>1/2/3/4 점 개수 (1천·1만·10만·100만)</color>", _label);
+            GUILayout.Label("<color=#9aa0a6>R 리셋 · F 핏 · 우클릭 Orbit · 스크롤 Zoom</color>", _label);
 
             GUILayout.EndArea();
         }

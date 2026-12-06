@@ -36,6 +36,7 @@
 | [MT-01 — 점 렌더링 스모크 테스트](manual-tests/MT-01-point-render-smoke-test.md) | 100점 Metal 가시성 판정, Points/Quad 결정 | ✅ **PASS** |
 | [MT-02 — 설계 원통 + 점군 + 카메라](manual-tests/MT-02-design-cylinder-and-point-cloud.md) | 원통 Transform, 3구간 점군, 카메라 조작, 10만 점 | ✅ **PASS** |
 | [MT-03 — 편차 분석 + 공차 판정](manual-tests/MT-03-deviation-analysis.md) | 대부분 자동화됨. A절·E절은 사람이 수행 | ✅ **PASS** |
+| [MT-04 — 시연 리허설 및 사람 눈 확인](manual-tests/MT-04-demo-rehearsal.md) | HUD 가독성·구도·조작 안정성. **자동 테스트가 증명할 수 없는 것만** | ⬜ 미수행 |
 
 ## 결과 기록 (records)
 

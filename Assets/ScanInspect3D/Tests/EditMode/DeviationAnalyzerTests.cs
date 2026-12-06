@@ -47,6 +47,29 @@ namespace ScanInspect3D.Tests.EditMode
         }
 
         [Test]
+        public void Statistics_MatchPlanSpecifiedCase_T05()
+        {
+            // 계획서 8.1 T05 를 글자 그대로 옮긴 케이스:
+            // "편차 [0, 3, 9]mm, T=5 → 평균 4, 최대 9, 초과 1"
+            var points = new[]
+            {
+                new Point3D(500.0, 1000.0, 0.0),   // d = 0
+                new Point3D(503.0, 1000.0, 0.0),   // d = 3
+                new Point3D(509.0, 1000.0, 0.0),   // d = 9
+            };
+
+            var result = NewAnalyzer().Analyze(points, ToleranceSpec.CreateDefault(),
+                                               AnalysisMode.Sequential);
+
+            Assert.That(result.MeanDeviation, Is.EqualTo(4.0).Within(1e-9));
+            Assert.That(result.MaxDeviation, Is.EqualTo(9.0).Within(1e-9));
+            Assert.That(result.FailCount, Is.EqualTo(1));
+            Assert.That(result.Classes[0], Is.EqualTo(DeviationClass.Pass));
+            Assert.That(result.Classes[1], Is.EqualTo(DeviationClass.Pass));
+            Assert.That(result.Classes[2], Is.EqualTo(DeviationClass.Fail));
+        }
+
+        [Test]
         public void ClassCounts_AlwaysSumToPointCount()
         {
             var points = GeneratePoints(5000);

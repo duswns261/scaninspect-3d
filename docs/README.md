@@ -20,7 +20,8 @@
 | [02 — 편차 거리 계산](study/02-deviation-distance-math.md) | 유한 원통 측면까지의 거리 유도, 공차 판정, 단위, 손계산 예제 | STEP 02–03 |
 | [03 — 순차/병렬 처리와 결정성](study/03-concurrency-and-determinism.md) | Parallel.For 안전 조건, 부동소수점 결합법칙, 스레드 경계, 비트 단위 동등성, 교차 검증 | STEP 03 |
 
-> 다음 단계에서 추가 예정: `04 — 성능 측정 방법론`
+측정 방법론(워밍업·중앙값·구간 분해)은 [`records/benchmark-results.md`](records/benchmark-results.md)
+상단과 [`records/step-04-automated.md`](records/step-04-automated.md) §2 에 적혀 있다.
 
 ## 손으로 해야 하는 것 (manual-tests)
 
@@ -41,6 +42,8 @@
 | [MT-02 결과](records/MT-02-result.md) | ✅ 원통+점군 정합, 3구간 확인, **10만 점 달성** |
 | [STEP 03 자동 검증](records/step-03-automated.md) | ✅ 컴파일 0 오류 0 경고, EditMode **80/80 PASS**, Core 선검증 34/34 |
 | [STEP 03 PlayMode 통합 검증](records/step-03-playmode.md) | ✅ PlayMode **15/15 PASS**, 스크린샷 자동 캡처 + 픽셀 검증 |
+| [STEP 04 자동 검증](records/step-04-automated.md) | ✅ EditMode **81/81**, PlayMode **16/16**, 계획서 T01~T08 대응표 |
+| [성능 측정 결과](records/benchmark-results.md) | ✅ 1천~100만 점, 워밍업 후 7회 중앙값, 구간 분해 (자동 생성) |
 
 ## 원칙
 

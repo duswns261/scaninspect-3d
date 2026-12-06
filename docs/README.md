@@ -28,7 +28,7 @@
 |---|---|---|
 | [MT-01 — 점 렌더링 스모크 테스트](manual-tests/MT-01-point-render-smoke-test.md) | 100점 Metal 가시성 판정, Points/Quad 결정 | ✅ **PASS** |
 | [MT-02 — 설계 원통 + 점군 + 카메라](manual-tests/MT-02-design-cylinder-and-point-cloud.md) | 원통 Transform, 3구간 점군, 카메라 조작, 10만 점 | ✅ **PASS** |
-| [MT-03 — 편차 분석 + 공차 판정](manual-tests/MT-03-deviation-analysis.md) | 컴포넌트 연결, HUD, 판정 색상, **순차 == 병렬**, 10만 점 | ⬜ 미실행 |
+| [MT-03 — 편차 분석 + 공차 판정](manual-tests/MT-03-deviation-analysis.md) | 컴포넌트 연결(드래그 4번), HUD, 판정 색상, **순차 == 병렬**, 10만 점 | ⬜ 미실행 |
 
 ## 결과 기록 (records)
 

@@ -171,11 +171,33 @@ Unity 컴파일 전에 코드를 다시 읽어 세 가지를 고쳤다. 기록�
 
 | 문제 | 증상 | 수정 |
 |---|---|---|
-| `[Min]`/`[Range]` 를 `double` 필드에 붙였다 | Unity 의 두 속성은 `int`·`float` 전용이다. Inspector 에 슬라이더가 그려지지 않는다 | 직렬화 필드를 `float` 로 바꾸고 Core 호출 시 한 번만 `double` 로 올린다 |
+| `[Min]`/`[Range]` 를 `double` 필드에 붙였다 | Unity 문서는 두 속성을 `float`·`int` 전용으로 명시한다. `double` 에서의 동작은 **문서화되어 있지 않다** | 직렬화 필드를 `float` 로 바꾸고 Core 호출 시 한 번만 `double` 로 올린다 — 문서화된 동작 범위 안에 머무르기 위해 |
 | 점군 재생성 후 이전 결과가 남았다 | `1`/`2`/`3` 으로 점 개수를 바꾸면 HUD 가 옛 통계를 표시하고, 재분류가 길이 불일치 색상 배열을 만든다 | `ScanSceneController.PointsRegenerated` 를 구독해 `LastResult` 를 무효화 |
 | HUD 가 `0.8` 을 하드코딩했다 | `warnFactor` 를 Inspector 에서 바꾸면 화면 표시와 실제 판정이 어긋난다 | `CurrentTolerance.WarnThreshold` 를 읽는다 |
 
 세 번째는 **화면이 거짓을 말하는** 종류의 버그라서 특히 고쳐야 했다.
+
+### 첫 번째 항목에 대한 정정
+
+처음 이 표를 쓸 때 "Inspector 에 슬라이더가 그려지지 않는다"고 적었다. **그건 측정한 사실이
+아니라 추측이었다.** Unity 는 `double` 을 `SerializedPropertyType.Float` 로 다루므로
+기본 드로어가 `floatValue` 를 통해 동작할 가능성이 있고, 나는 Inspector 를 직접 보지 않았다.
+
+정확히 말할 수 있는 것은 이것뿐이다:
+
+- Unity 문서는 `MinAttribute`·`RangeAttribute` 를 **`float` 과 `int` 에 대해서만** 정의한다
+- `double` 필드에서의 렌더링 동작은 **내가 확인하지 않았다**
+- `float` 로 바꾼 것은 문서화된 범위 안에 머무르기 위한 선택이며, 공차(mm)에서 `float`
+  정밀도(상대오차 약 `1e-7`)는 충분하다
+
+실제 Inspector 렌더링은 MT-03 A-3 에서 **관찰 항목으로** 넣었다. 그때 확인하고 여기에 적는다.
+
+> 면접에서 이 얘기를 할 때는 "문서가 float/int 만 정의한다"까지만 말하고,
+> "슬라이더가 안 그려진다"고는 말하지 않는다. 확인하지 않은 것이다.
+
+같은 패턴이 `ScanSceneController` 의 `radiusMm`·`lengthMm`(`double` + `[Min]`)에도 남아 있다.
+직렬화 자체는 정상 동작한다 — 씬 파일에 `radiusMm: 500` 이 제대로 기록되어 있다.
+STEP 04 범위를 늘리지 않기 위해 지금은 그대로 두고, MT-03 관찰 결과를 보고 판단한다.
 
 ---
 

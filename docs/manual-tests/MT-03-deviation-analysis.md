@@ -15,33 +15,207 @@
 
 ## A. 컴포넌트 붙이기 (한 번만)
 
-Unity Editor 에서 `Assets/ScanInspect3D/Scenes/InspectionScene.unity` 를 열고 시작한다.
-(Project 창에서 `ScanInspect3D` → `Scenes` → `InspectionScene` **더블클릭**)
+### A-0. 지금 씬에 뭐가 들어 있는지
 
-### A-1. AnalysisController 붙이기
+연결을 시작하기 전에 **현재 상태**를 알고 있어야 틀렸을 때 알아챌 수 있다.
+씬 파일을 직접 읽어 확인한 내용이다.
 
-1. **Hierarchy** 창(보통 왼쪽)에서 **`SceneController`** 를 클릭한다.
-2. **Inspector** 창(보통 오른쪽)이 `SceneController` 내용으로 바뀐다.
-3. Inspector 를 **맨 아래까지 스크롤**해서 **`Add Component`** 버튼을 누른다.
-4. 검색창에 `Analysis Controller` 를 입력한다.
-5. 목록에 뜬 **`Analysis Controller`** 를 클릭한다.
+| Hierarchy 오브젝트 | 붙어 있는 컴포넌트 |
+|---|---|
+| `Main Camera` | Camera, `Orbit Camera Controller` |
+| `Directional Light` | Light |
+| `SceneController` | `Scan Scene Controller` ← **여기에 2개를 추가한다** |
+| `DesignCylinder` | Mesh Renderer, `Design Cylinder View` 등 |
+| `ScanPointCloud` | Mesh Filter, Mesh Renderer, `Point Cloud Renderer` |
 
-→ Inspector 에 `Analysis Controller (Script)` 블록이 새로 생긴다.
+`AnalysisController` 와 `AnalysisHud` 는 **아직 씬에 없다.** 이번에 붙이는 것이다.
 
-### A-2. AnalysisController 참조 연결
+### A-1. 씬 열기
 
-새로 생긴 `Analysis Controller` 블록에 빈 칸이 두 개 있다. **드래그로 채운다.**
+1. Unity Hub 에서 `ScanInspect3D` 프로젝트를 연다.
+2. 프로젝트가 열리면 **Project 창**(기본 위치: 왼쪽 아래)을 본다.
+3. `Assets` → `ScanInspect3D` → `Scenes` 폴더를 차례로 펼친다.
+4. **`InspectionScene`** 을 **더블클릭**한다.
 
-| Inspector 칸 | 무엇을 끌어다 놓는가 | 어디서 |
+**확인:** Hierarchy 창(왼쪽 위)에 오브젝트 5개가 보인다 —
+`Main Camera`, `Directional Light`, `SceneController`, `DesignCylinder`, `ScanPointCloud`.
+
+> Hierarchy 맨 위에 `Untitled` 이라고 적혀 있으면 빈 새 씬이 열린 것이다.
+> 3–4 번을 다시 한다. 저장 여부를 물으면 **Don't Save** 를 누른다.
+
+### A-2. SceneController 선택
+
+1. **Hierarchy** 에서 **`SceneController`** 를 **한 번 클릭**한다.
+2. **Inspector 창**(기본 위치: 오른쪽)의 내용이 바뀐다.
+
+**확인 — Inspector 에 이렇게 보여야 한다:**
+
+```
+☑ SceneController                        [Static ▾]
+  Tag [Untagged ▾]        Layer [Default ▾]
+
+▸ Transform
+▾ Scan Scene Controller (Script)
+    Script            ScanSceneController
+    설계 치수
+      Radius Mm        500
+      Length Mm        2000
+    점군
+      Point Count      1000
+      Seed             20261206
+    씬 참조
+      Point Cloud Renderer   ScanPointCloud (Point Cloud Renderer)
+      Design Cylinder        DesignCylinder (Design Cylinder View)
+      Orbit Camera           Main Camera (Orbit Camera Controller)
+    표시 색상
+      Color Nominal    ■ (초록)
+      Color Near       ■ (주황)
+      Color Out        ■ (빨강)
+```
+
+- [ ] `Scan Scene Controller (Script)` 블록이 보인다
+- [ ] `씬 참조` 칸 3개가 **비어 있지 않다** (`None` 이 아니다)
+
+> 칸이 `None (Point Cloud Renderer)` 처럼 비어 있으면 MT-02 연결이 풀린 것이다.
+> 그 상태로는 MT-03 이 무의미하니 먼저 알려달라.
+>
+> **`Point Count` 가 `1000` 인 것이 정상이다.** 문서 B절의 기대 수치도 1,000점 기준이다.
+> MT-02 에서 `2`/`3` 키로 10만 점을 봤지만, 그건 **실행 중에만** 바뀌는 값이라
+> 씬에 저장되지 않았다.
+
+### A-3. AnalysisController 추가
+
+1. `SceneController` 가 선택된 상태를 **유지한다** (Hierarchy 에서 다른 것을 클릭하지 않는다).
+2. Inspector 를 **맨 아래까지 스크롤**한다. 마우스 휠을 Inspector 위에서 아래로 굴린다.
+3. 맨 아래에 가로로 긴 **`Add Component`** 버튼이 있다. **클릭**한다.
+4. 작은 검색 팝업이 뜬다. 커서가 이미 검색창에 있다.
+5. `analysis` 라고 **입력**한다 (영문 소문자, 공백 없이).
+6. 목록에 두 개가 뜬다:
+   - **`Analysis Controller`**
+   - `Analysis Hud`
+7. **`Analysis Controller`** 를 클릭한다.
+
+**확인:**
+- [ ] 팝업이 닫힌다
+- [ ] Inspector 맨 아래에 `Analysis Controller (Script)` 블록이 새로 생겼다
+- [ ] Console 창에 빨간 에러가 없다
+
+**새 블록은 이렇게 보인다:**
+
+```
+▾ Analysis Controller (Script)
+    Script            AnalysisController
+    공차
+      Tolerance Mm     5
+      Warn Factor      ───●──────  0.8
+    씬 참조
+      Scan Scene             None (Scan Scene Controller)   ← 채워야 한다
+      Point Cloud Renderer   None (Point Cloud Renderer)    ← 채워야 한다
+    판정 색상
+      Color Pass       ■ (초록)
+      Color Near       ■ (주황)
+      Color Fail       ■ (빨강)
+```
+
+- [ ] `Warn Factor` 가 **슬라이더**로 보이는지, 아니면 그냥 숫자 입력칸인지 **적어둔다**
+  (둘 중 무엇이든 테스트는 진행한다. 아래 각주 참조)
+
+> **각주 — 이걸 왜 확인하는가**
+> `Warn Factor` 에는 `[Range(0.1f, 1f)]` 속성이 붙어 있다. Unity 문서는 이 속성을
+> `float`·`int` 에만 적용된다고 명시한다. 그래서 이 필드를 `float` 로 직렬화했다.
+> 슬라이더로 보이면 의도대로다. **숫자칸으로 보여도 기능상 문제는 없다** — 범위를 벗어난
+> 값은 `ToleranceSpec` 이 예외로 막는다.
+
+### A-4. AnalysisController 참조 연결 — 드래그 2번
+
+**이 두 칸이 비어 있으면 아무것도 동작하지 않는다.** 가장 흔한 실수 지점이다.
+
+#### 드래그 ①: `Scan Scene`
+
+1. **Hierarchy** 창에서 **`SceneController`** 글자 위에 마우스를 올린다.
+2. **왼쪽 버튼을 누른 채** 마우스를 Inspector 쪽으로 끌고 간다.
+3. `Analysis Controller` 블록의 **`Scan Scene`** 칸 위로 가져간다.
+4. 칸의 테두리가 **파랗게 하이라이트**되면 **버튼을 뗀다**.
+
+**확인:** 칸이 `None (Scan Scene Controller)` → **`SceneController (Scan Scene Controller)`** 로 바뀐다.
+
+#### 드래그 ②: `Point Cloud Renderer`
+
+1. **Hierarchy** 에서 **`ScanPointCloud`** 를 같은 방식으로 집는다.
+2. `Analysis Controller` 블록의 **`Point Cloud Renderer`** 칸에 놓는다.
+
+**확인:** 칸이 **`ScanPointCloud (Point Cloud Renderer)`** 로 바뀐다.
+
+> **`Scan Scene` 이 자기 자신을 가리키는 게 맞다.** `SceneController` 라는 한 오브젝트에
+> `ScanSceneController` 와 `AnalysisController` 두 컴포넌트가 함께 붙어 있어서 그렇다.
+> 이상해 보이지만 정상이다.
+
+> **드래그가 안 받아들여지면**: 칸이 하이라이트되지 않고 커서에 ⊘ 표시가 나는 경우다.
+> 끌고 온 오브젝트에 그 칸이 요구하는 컴포넌트가 없다는 뜻이다.
+> 예: `DesignCylinder` 를 `Point Cloud Renderer` 칸에 놓으려 하면 거부된다.
+> 올바른 오브젝트를 집었는지 다시 확인한다.
+
+> **드래그 대신**: 칸 오른쪽의 작은 **⊙ (동그라미)** 아이콘을 클릭하면
+> 선택 창이 뜬다. `Scene` 탭에서 해당 오브젝트를 더블클릭해도 같다.
+
+### A-5. AnalysisHud 추가
+
+1. **`SceneController`** 가 아직 선택되어 있다. 그대로 둔다.
+2. Inspector 맨 아래 **`Add Component`** 를 다시 클릭한다.
+3. `analysis` 입력 → 이번에는 **`Analysis Hud`** 를 클릭한다.
+
+**확인:**
+
+```
+▾ Analysis Hud (Script)
+    Script        AnalysisHud
+    Analysis      None (Analysis Controller)    ← 채워야 한다
+    Scan Scene    None (Scan Scene Controller)  ← 채워야 한다
+```
+
+- [ ] `Analysis Hud (Script)` 블록이 생겼다
+
+### A-6. AnalysisHud 참조 연결 — 드래그 2번
+
+**둘 다 `SceneController` 를 끌어다 놓는다.** 같은 오브젝트를 두 번 쓴다.
+
+| 순서 | 끌어오는 것 | 놓는 칸 | 연결 후 표시 |
+|---|---|---|---|
+| ③ | Hierarchy 의 `SceneController` | `Analysis` | `SceneController (Analysis Controller)` |
+| ④ | Hierarchy 의 `SceneController` | `Scan Scene` | `SceneController (Scan Scene Controller)` |
+
+**확인:**
+- [ ] `Analysis` 칸에 **`(Analysis Controller)`** 라고 적혀 있다
+- [ ] `Scan Scene` 칸에 **`(Scan Scene Controller)`** 라고 적혀 있다
+- [ ] 두 괄호 안의 이름이 **서로 다르다**
+
+> **같은 오브젝트를 놓았는데 왜 다른 컴포넌트가 들어가는가**
+> Unity 는 끌어다 놓은 GameObject 에서 **그 칸의 타입에 맞는 컴포넌트를 자동으로 찾아**
+> 연결한다. `Analysis` 칸은 `AnalysisController` 타입이고 `Scan Scene` 칸은
+> `ScanSceneController` 타입이라서, 같은 오브젝트에서 서로 다른 것이 잡힌다.
+>
+> **괄호 안 이름이 양쪽 다 같으면 ❌** — 칸을 잘못 짚은 것이다. 다시 놓는다.
+
+### A-7. 최종 확인 — 연결 4개
+
+Play 를 누르기 전에 Inspector 를 위에서 아래로 훑으며 확인한다.
+`SceneController` 하나에 컴포넌트가 **4개**(Transform 포함) 붙어 있어야 한다.
+
+| 컴포넌트 | 칸 | 들어가야 하는 값 |
 |---|---|---|
-| `Scan Scene` | **`SceneController`** | Hierarchy |
-| `Point Cloud Renderer` | **`ScanPointCloud`** | Hierarchy |
+| Scan Scene Controller | Point Cloud Renderer | `ScanPointCloud (Point Cloud Renderer)` |
+| | Design Cylinder | `DesignCylinder (Design Cylinder View)` |
+| | Orbit Camera | `Main Camera (Orbit Camera Controller)` |
+| **Analysis Controller** | **Scan Scene** | **`SceneController (Scan Scene Controller)`** |
+| | **Point Cloud Renderer** | **`ScanPointCloud (Point Cloud Renderer)`** |
+| **Analysis Hud** | **Analysis** | **`SceneController (Analysis Controller)`** |
+| | **Scan Scene** | **`SceneController (Scan Scene Controller)`** |
 
-- Hierarchy 의 `SceneController` 를 **마우스로 집어서** Inspector 의 `Scan Scene` 칸 위에 놓는다.
-- 같은 방식으로 `ScanPointCloud` 를 `Point Cloud Renderer` 칸에 놓는다.
+- [ ] **`None` 이라고 적힌 칸이 하나도 없다**
 
-> `Scan Scene` 은 자기 자신(`SceneController`)을 가리킨다. 같은 오브젝트에 두 컴포넌트가
-> 붙어 있어서 그렇다 — 정상이다.
+> `None` 이 하나라도 남아 있으면 그 기능이 조용히 죽는다. 예외도 안 나고 로그도 안 찍히는
+> 경우가 있어서 — 예를 들어 `AnalysisHud` 의 `Analysis` 가 비면 HUD 자체가 그려지지 않는다 —
+> **지금 확인하는 것이 Play 후에 원인을 찾는 것보다 훨씬 싸다.**
 
 나머지 칸은 기본값 그대로 둔다.
 
@@ -53,26 +227,16 @@ Unity Editor 에서 `Assets/ScanInspect3D/Scenes/InspectionScene.unity` 를 열�
 | `Color Near` | 주황 | 4mm ≤ 편차 ≤ 5mm (**합격**) |
 | `Color Fail` | 빨강 | 편차 > 5mm |
 
-### A-3. AnalysisHud 붙이기
+### A-8. 저장
 
-1. Hierarchy 에서 **`SceneController`** 가 아직 선택된 상태일 것이다. 그대로 둔다.
-2. Inspector 맨 아래 **`Add Component`** → `Analysis Hud` 검색 → 클릭.
-3. 새로 생긴 `Analysis Hud` 블록의 칸 두 개를 채운다.
+**⌘S** 를 누른다.
 
-| Inspector 칸 | 무엇을 끌어다 놓는가 |
-|---|---|
-| `Analysis` | **`SceneController`** (Hierarchy 에서 드래그) |
-| `Scan Scene` | **`SceneController`** (같은 것) |
+**확인:**
+- [ ] Hierarchy 맨 위 씬 이름 뒤의 **`*` 표시가 사라졌다**
 
-> 둘 다 같은 오브젝트를 가리킨다. Unity 는 끌어다 놓은 오브젝트에서
-> **칸의 타입에 맞는 컴포넌트를 자동으로 찾아** 연결한다. 그래서 같은 것을 놓아도
-> `Analysis` 칸에는 `AnalysisController` 가, `Scan Scene` 칸에는 `ScanSceneController` 가 들어간다.
-
-### A-4. 저장
-
-**⌘S** 를 누른다. Hierarchy 의 씬 이름 뒤에 붙어 있던 `*` 가 사라지면 저장된 것이다.
-
----
+> `*` 는 저장되지 않은 변경이 있다는 뜻이다. 저장하지 않으면 Play 종료 시
+> 연결이 전부 날아간다 — Play 모드 중의 변경은 종료 시 되돌려지기 때문이다.
+> **반드시 Play 를 누르기 전에 저장한다.**
 
 ## B. 기본 동작 확인
 
@@ -82,7 +246,7 @@ Editor 상단 가운데 **▶ (Play)** 버튼을 누른다.
 
 **확인 (✅/❌):**
 - [ ] 화면 왼쪽 위에 **검은 박스 HUD** 가 나타난다
-- [ ] HUD 에 `Points: 10,000` 이 보인다 (기본 점 개수)
+- [ ] HUD 에 `Points: 1,000` 이 보인다 (씬에 저장된 기본 점 개수)
 - [ ] HUD 에 `Tolerance: 5.00 mm  (warn ≥ 4.00)` 이 보인다
 - [ ] HUD 에 `아직 분석하지 않았습니다.` 가 보인다
 - [ ] `Run Sequential` / `Run Parallel` 버튼 두 개가 보인다
@@ -100,17 +264,23 @@ Editor 상단 가운데 **▶ (Play)** 버튼을 누른다.
 - [ ] `Mean`, `Max` 가 숫자로 채워진다
 - [ ] `Pass` / `Near` / `Fail` 개수의 **합이 `Points` 와 같다**
 - [ ] `Core compute` 와 `Color apply` 에 ms 숫자가 찍힌다
-- [ ] Console 창(하단)에 `[Analysis] Sequential | 10,000 pts | ...` 로그가 한 줄 찍힌다
+- [ ] Console 창(하단)에 `[Analysis] Sequential | 1,000 pts | ...` 로그가 한 줄 찍힌다
 - [ ] Console 에 **빨간 에러가 없다**
 
-**기대 수치** (기본 설정, 시드 고정이므로 매번 같아야 한다):
+**기대 수치.** 시드가 `20261206` 으로 고정이라 **매번 똑같은 값**이 나와야 한다.
+아래 표는 같은 Core 코드를 미리 실행해 뽑은 값이다 — HUD 숫자와 **그대로 일치해야 한다.**
 
-| 항목 | 기대값 |
-|---|---|
-| `Max` | 약 `13.0 mm` |
-| `Fail` 비율 | 약 `15%` |
-| `Near` 비율 | 약 `15%` |
-| `Pass` 비율 | 약 `70%` |
+| 점 개수 (키) | Mean | Max | Pass | Near | Fail |
+|---|---|---|---|---|---|
+| **1,000** (기본) | **2.812** mm | **12.973** mm | **700** | **150** | **150** |
+| 10,000 (`2`) | 2.825 mm | 12.999 mm | 7,000 | 1,500 | 1,500 |
+| 100,000 (`3`) | 2.825 mm | 13.000 mm | 70,000 | 15,000 | 15,000 |
+
+- [ ] `Mean` 이 표의 값과 **소수점 세 자리까지 같다**
+- [ ] `Max` 가 표의 값과 같다
+- [ ] `Pass`/`Near`/`Fail` 이 표의 값과 **정확히 같다**
+
+> 숫자가 다르면 ❌ — 시드나 생성 옵션이 바뀌었거나 거리 계산이 달라진 것이다. 바로 알려달라.
 
 > 이 비율은 생성기가 의도적으로 심은 결함 비율(70/15/15)이다. 분석기가 그걸
 > 되찾아내는지 보는 것이다. 숫자가 크게 다르면 ❌.
@@ -151,7 +321,7 @@ Editor 상단 가운데 **▶ (Play)** 버튼을 누른다.
 
 1. 키보드 **`3`** 을 누른다 → `Points: 100,000`
 2. **확인:** HUD 의 결과가 **`아직 분석하지 않았습니다.` 로 초기화된다**
-   - [ ] 이전 결과(1만 점 통계)가 **그대로 남아 있지 않다**
+   - [ ] 이전 결과(1,000점 통계)가 **그대로 남아 있지 않다**
    - > 점군이 바뀌면 옛 통계는 무효다. 남아 있으면 ❌.
 3. `Run Sequential` → `Run Parallel` 순서로 누른다.
 
@@ -200,7 +370,7 @@ Editor 상단 가운데 **▶ (Play)** 버튼을 누른다.
 
 | 항목 | 결과 |
 |---|---|
-| A. 컴포넌트 연결 | ⬜ |
+| A. 컴포넌트 연결 (4개 참조, `None` 0개) | ⬜ |
 | B-1. HUD 표시 | ⬜ |
 | B-2. 순차 실행 + 기대 비율 | ⬜ |
 | B-3. 색상 영역 위치 | ⬜ |

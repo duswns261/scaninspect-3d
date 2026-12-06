@@ -43,6 +43,25 @@ namespace ScanInspect3D.Runtime.Controllers
         [SerializeField] private ScanSceneController scanScene;
         [SerializeField] private PointCloudRenderer pointCloudRenderer;
 
+        // 정합(Registration): 스캔 점군이 설계와 같은 좌표계에 놓이도록 맞추는 단계.
+        // 현장에서는 이것이 선행되지 않으면 편차 계산 자체가 의미를 잃는다.
+        // 기본값은 꺼짐이다. 정합 추정은 이미 정렬된 점군에서도 작은 보정값을 내놓아
+        // 기준 수치를 흔든다. 시연에서 "정합 전 → 후"를 보여주려면 전(前) 상태가
+        // 기준이어야 한다.
+        [Header("정합 — A 키로 적용/해제")]
+        [SerializeField] private bool useRegistration = false;
+
+        // 판정 색상(합격/경고/불합격)과 부호 색상(안쪽/바깥쪽)을 전환한다.
+        // 합격 여부와 "어느 방향으로 틀어졌는가"는 다른 정보다.
+        [Header("색상 모드 — V 키로 전환")]
+        [SerializeField] private DeviationColorMode colorMode = DeviationColorMode.Classification;
+
+        // 부호 색상의 포화 기준 (mm). 0 이하로 두면 공차 값을 그대로 쓴다.
+        // 공차를 기준으로 삼아야 ±T 에서 색이 완전히 포화되고, 그 안쪽 편차가
+        // 흰색으로 뭉개지지 않는다. 15mm 처럼 크게 잡았더니 대부분의 점이
+        // 구분되지 않는 흰색으로 나왔다 (실측 확인).
+        [SerializeField] private float signedColorScaleMm = 0f;
+
         [Header("판정 색상")]
         [SerializeField] private Color32 colorPass = new Color32(0, 200, 80, 255);
         [SerializeField] private Color32 colorNear = new Color32(255, 150, 0, 255);
@@ -61,6 +80,45 @@ namespace ScanInspect3D.Runtime.Controllers
         public double LastApplyMs { get; private set; }
 
         public string LastError { get; private set; }
+
+        /// <summary>마지막 정합 추정 결과. 정합을 끄거나 아직 안 돌렸으면 null.</summary>
+        public AlignmentEstimate LastAlignment { get; private set; }
+
+        /// <summary>정합을 적용하는가.</summary>
+        public bool UseRegistration => useRegistration;
+
+        /// <summary>정합 추정에 걸린 시간 (ms).</summary>
+        public double LastAlignMs { get; private set; }
+
+        /// <summary>현재 색상 모드.</summary>
+        public DeviationColorMode ColorMode => colorMode;
+
+        public void SetColorMode(DeviationColorMode mode)
+        {
+            if (colorMode == mode) return;
+            colorMode = mode;
+            if (LastResult != null) ApplyColors(LastResult);
+        }
+
+        private void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.A)) SetRegistrationEnabled(!useRegistration);
+
+            if (Input.GetKeyDown(KeyCode.V))
+            {
+                SetColorMode(colorMode == DeviationColorMode.Classification
+                    ? DeviationColorMode.SignedDeviation
+                    : DeviationColorMode.Classification);
+            }
+        }
+
+        public void SetRegistrationEnabled(bool enabled)
+        {
+            if (useRegistration == enabled) return;
+            useRegistration = enabled;
+            LastResult = null;       // 전제가 바뀌었으므로 이전 결과는 무효다
+            LastAlignment = null;
+        }
 
         private int _mainThreadId;
         private bool _alive;
@@ -97,6 +155,7 @@ namespace ScanInspect3D.Runtime.Controllers
         private void InvalidateResult()
         {
             LastResult = null;
+            LastAlignment = null;
             LastComputeMs = 0.0;
             LastApplyMs = 0.0;
         }
@@ -132,11 +191,35 @@ namespace ScanInspect3D.Runtime.Controllers
                 var surface = new CylinderSurface(scanScene.RadiusMm, scanScene.LengthMm);
                 var tolerance = CurrentTolerance;
                 var analyzer = new DeviationAnalyzer(surface);
+                bool registration = useRegistration;
 
-                // ── Worker 스레드: 순수 계산 ───────────────────────────────
+                // ── Worker 스레드: 정합 추정 + 순수 계산 ───────────────────
+                // 정합도 Core 연산이라 worker 에서 돈다. Unity API 를 쓰지 않는다.
                 var sw = Stopwatch.StartNew();
+                AlignmentEstimate alignment = null;
+                double alignMs = 0.0;
+
                 AnalysisResult result = await Task.Run(() =>
-                    analyzer.Analyze(snapshot, tolerance, mode));
+                {
+                    Point3D[] input = snapshot;
+
+                    if (registration)
+                    {
+                        var alignWatch = Stopwatch.StartNew();
+                        alignment = new AlignmentEstimator(surface).Estimate(snapshot);
+
+                        // 추정한 보정을 적용한 복사본을 만든다. 원본은 건드리지 않는다.
+                        var aligned = new Point3D[snapshot.Length];
+                        for (int i = 0; i < snapshot.Length; i++)
+                            aligned[i] = alignment.Correction.Apply(snapshot[i]);
+
+                        alignWatch.Stop();
+                        alignMs = alignWatch.Elapsed.TotalMilliseconds;
+                        input = aligned;
+                    }
+
+                    return analyzer.Analyze(input, tolerance, mode);
+                });
                 sw.Stop();
 
                 // ── 메인 스레드 복귀 확인 ──────────────────────────────────
@@ -151,11 +234,14 @@ namespace ScanInspect3D.Runtime.Controllers
                 if (!_alive || this == null) return;
 
                 LastComputeMs = sw.Elapsed.TotalMilliseconds;
+                LastAlignMs = alignMs;
+                LastAlignment = alignment;
                 LastResult = result;
 
                 ApplyColors(result);
 
-                Debug.Log($"[Analysis] {result} | compute={LastComputeMs:F2}ms " +
+                Debug.Log($"[Analysis] {result} | 정합={(registration ? (alignment?.ToString() ?? "실패") : "미적용")} " +
+                          $"| compute={LastComputeMs:F2}ms (정합 {LastAlignMs:F2}ms) " +
                           $"apply={LastApplyMs:F2}ms");
             }
             catch (Exception ex)
@@ -196,19 +282,50 @@ namespace ScanInspect3D.Runtime.Controllers
             var sw = Stopwatch.StartNew();
             var colors = new Color32[result.Count];
 
-            for (int i = 0; i < colors.Length; i++)
+            if (colorMode == DeviationColorMode.SignedDeviation)
             {
-                switch (result.Classes[i])
+                // 발산형(diverging) 색상: 안쪽 ← 파랑 · 0 ≈ 흰색 · 바깥쪽 → 빨강.
+                // 계측에서 "재료가 모자란가 남는가"를 한눈에 보기 위한 표현이다.
+                float scale = signedColorScaleMm > 0f
+                    ? signedColorScaleMm
+                    : Mathf.Max(0.1f, (float)CurrentTolerance.Value);
+                for (int i = 0; i < colors.Length; i++)
                 {
-                    case DeviationClass.Fail: colors[i] = colorFail; break;
-                    case DeviationClass.NearLimit: colors[i] = colorNear; break;
-                    default: colors[i] = colorPass; break;
+                    float t = Mathf.Clamp((float)(result.SignedDistances[i] / scale), -1f, 1f);
+                    colors[i] = SignedColor(t);
+                }
+            }
+            else
+            {
+                for (int i = 0; i < colors.Length; i++)
+                {
+                    switch (result.Classes[i])
+                    {
+                        case DeviationClass.Fail: colors[i] = colorFail; break;
+                        case DeviationClass.NearLimit: colors[i] = colorNear; break;
+                        default: colors[i] = colorPass; break;
+                    }
                 }
             }
 
             pointCloudRenderer.UpdateColors(colors);
             sw.Stop();
             LastApplyMs = sw.Elapsed.TotalMilliseconds;
+        }
+
+        /// <summary>t ∈ [-1, 1] 을 파랑–흰색–빨강으로 보간한다.</summary>
+        private static Color32 SignedColor(float t)
+        {
+            if (t >= 0f)
+            {
+                // 흰색 → 빨강
+                byte g = (byte)Mathf.RoundToInt(Mathf.Lerp(245f, 40f, t));
+                return new Color32(235, g, g, 255);
+            }
+
+            // 흰색 → 파랑
+            byte r = (byte)Mathf.RoundToInt(Mathf.Lerp(245f, 40f, -t));
+            return new Color32(r, r, 235, 255);
         }
 
         public void SetTolerance(double value)

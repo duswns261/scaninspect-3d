@@ -42,10 +42,12 @@ namespace ScanInspect3D.Runtime.UI
             if (analysis == null) return;
             EnsureStyles();
 
-            const float width = 340f;
-            GUILayout.BeginArea(new Rect(12, 12, width, 430), GUI.skin.box);
+            const float width = 360f;
+            GUILayout.BeginArea(new Rect(12, 12, width, 560), GUI.skin.box);
 
-            GUILayout.Label("ScanInspect 3D", _header);
+            GUILayout.Label("ScanInspect 3D — 시공 정합성 검증", _header);
+            GUILayout.Label($"<color=#9aa0a6>설계 배관 Ø{scanScene?.RadiusMm * 2:N0} × " +
+                            $"{scanScene?.LengthMm:N0} mm</color>", _label);
             GUILayout.Space(4);
 
             // ── 점군 ────────────────────────────────────────────────
@@ -55,6 +57,26 @@ namespace ScanInspect3D.Runtime.UI
             // 0.8 을 하드코딩하지 않는다 — warnFactor 는 Inspector 에서 바뀔 수 있다.
             GUILayout.Label($"Tolerance: <b>{analysis.ToleranceMm:F2} mm</b>  " +
                             $"(warn ≥ {analysis.CurrentTolerance.WarnThreshold:F2})", _label);
+
+            // ── 정합 상태 ───────────────────────────────────────────
+            GUILayout.Space(6);
+            bool misaligned = scanScene != null && scanScene.IsMisaligned;
+            GUILayout.Label(misaligned
+                ? "<color=#ffd24a>설치 오차 적용됨</color>  <color=#9aa0a6>(M 키로 해제)</color>"
+                : "<color=#9aa0a6>설치 오차 없음  (M 키로 적용)</color>", _label);
+
+            GUILayout.Label(analysis.UseRegistration
+                ? "<color=#7ec8ff>정합 적용</color>  <color=#9aa0a6>(A 키로 해제)</color>"
+                : "<color=#ff9600>정합 미적용</color>  <color=#9aa0a6>(A 키로 적용)</color>", _label);
+
+            var align = analysis.LastAlignment;
+            if (analysis.UseRegistration && align != null)
+            {
+                GUILayout.Label($"  추정 밀림 <b>{align.EstimatedOffsetMagnitude:F2} mm</b> " +
+                                $"@ {align.EstimatedOffsetAngleDegrees:F0}°", _label);
+                GUILayout.Label($"  <color=#9aa0a6>inlier {align.InlierCount:N0}/{align.TotalCount:N0} " +
+                                $"· {analysis.LastAlignMs:F1} ms</color>", _label);
+            }
 
             GUILayout.Space(6);
 
@@ -82,22 +104,34 @@ namespace ScanInspect3D.Runtime.UI
             }
             else
             {
-                GUILayout.Label($"Mode: <b>{r.Mode}</b>", _label);
+                // 검사의 결론은 숫자가 아니라 합격/불합격이다.
+                bool pass = r.FailCount == 0;
+                GUILayout.Label(pass
+                    ? "판정: <color=#32c850><b>합격</b></color>"
+                    : $"판정: <color=#e62828><b>불합격</b></color>  " +
+                      $"<color=#9aa0a6>(초과 {r.FailRatio:P2})</color>", _header);
+                GUILayout.Space(2);
+                GUILayout.Label($"Mode: <b>{r.Mode}</b>  ·  색상 <b>{analysis.ColorMode}</b> (V)", _label);
                 GUILayout.Label($"Mean: <b>{r.MeanDeviation:F3} mm</b>", _label);
                 GUILayout.Label($"Max:  <b>{r.MaxDeviation:F3} mm</b>", _label);
                 GUILayout.Space(4);
-                GUILayout.Label($"<color=#32c850>■</color> Pass      {r.PassCount:N0}", _label);
-                GUILayout.Label($"<color=#ff9600>■</color> Near      {r.NearLimitCount:N0}", _label);
-                GUILayout.Label($"<color=#e62828>■</color> Fail      <b>{r.FailCount:N0}</b>  " +
-                                $"({r.FailRatio:P2})", _label);
+                // 범례에 mm 구간을 함께 적는다. 색만 있으면 무슨 뜻인지 알 수 없다.
+                double t = analysis.ToleranceMm;
+                double warn = analysis.CurrentTolerance.WarnThreshold;
+                GUILayout.Label($"<color=#32c850>■</color> 합격      &lt; {warn:F1} mm" +
+                                $"        {r.PassCount:N0}", _label);
+                GUILayout.Label($"<color=#ff9600>■</color> 경고      {warn:F1} – {t:F1} mm" +
+                                $"   {r.NearLimitCount:N0}", _label);
+                GUILayout.Label($"<color=#e62828>■</color> 초과      &gt; {t:F1} mm" +
+                                $"        <b>{r.FailCount:N0}</b>", _label);
                 GUILayout.Space(4);
                 GUILayout.Label($"Core compute: <b>{analysis.LastComputeMs:F2} ms</b>", _label);
                 GUILayout.Label($"Color apply:  {analysis.LastApplyMs:F2} ms", _label);
             }
 
             GUILayout.Space(8);
-            GUILayout.Label("<color=#9aa0a6>1/2/3 점 개수 · C 원통 · R 리셋 · F 핏</color>", _label);
-            GUILayout.Label("<color=#9aa0a6>우클릭 Orbit · 스크롤 Zoom · Shift+드래그 Pan</color>", _label);
+            GUILayout.Label("<color=#9aa0a6>1/2/3/4 점 개수 · M 설치오차 · A 정합 · V 색상</color>", _label);
+            GUILayout.Label("<color=#9aa0a6>C 원통 · R 리셋 · F 핏 · 우클릭 Orbit · 스크롤 Zoom</color>", _label);
 
             GUILayout.EndArea();
         }

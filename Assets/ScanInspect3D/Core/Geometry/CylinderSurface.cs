@@ -88,6 +88,23 @@ namespace ScanInspect3D.Core.Geometry
             return Math.Sqrt(dr * dr + dy * dy);
         }
 
+        /// <summary>
+        /// 부호 있는 편차. 크기는 <see cref="DistanceTo"/> 와 동일하고,
+        /// 부호는 <b>반경 방향</b>으로 정한다 — 설계 반지름보다 밖이면 +, 안이면 −.
+        ///
+        /// 축 범위를 벗어난 점도 반경 방향 부호를 따른다. 한 가지 기준으로 통일해야
+        /// 색상 매핑이 연속적이기 때문이다.
+        /// </summary>
+        public double SignedDistanceTo(Point3D point)
+        {
+            double radial = Math.Sqrt(point.X * point.X + point.Z * point.Z);
+            double dr = radial - Radius;
+            double dy = Math.Max(0.0, Math.Max(-point.Y, point.Y - Length));
+
+            double magnitude = Math.Sqrt(dr * dr + dy * dy);
+            return dr < 0.0 ? -magnitude : magnitude;
+        }
+
         public override string ToString() =>
             $"CylinderSurface(R={Radius}mm, L={Length}mm, axis=Y, y∈[0,{Length}])";
     }

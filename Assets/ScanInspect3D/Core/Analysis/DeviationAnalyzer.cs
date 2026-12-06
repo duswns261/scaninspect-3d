@@ -59,12 +59,20 @@ namespace ScanInspect3D.Core.Analysis
 
             var distances = new double[points.Length];
 
+            // 부호 있는 편차를 함께 보관한다. 크기는 distances 와 같고 방향만 다르다.
+            // SignedDistanceTo 는 DistanceTo 와 동일한 sqrt 를 계산한 뒤 부호만 붙이므로,
+            // Math.Abs 를 취하면 DistanceTo 와 비트 단위로 같은 값이 된다.
+            // 덕분에 기존 기대값과 순차/병렬 동등성이 그대로 유지된다.
+            var signed = new double[points.Length];
+
             // ── 1단계: 거리 계산. 여기만 모드에 따라 갈린다. ──────────────────
             if (mode == AnalysisMode.Sequential)
             {
                 for (int i = 0; i < points.Length; i++)
                 {
-                    distances[i] = _surface.DistanceTo(points[i]);
+                    double v = _surface.SignedDistanceTo(points[i]);
+                    signed[i] = v;
+                    distances[i] = Math.Abs(v);
                 }
             }
             else
@@ -76,12 +84,14 @@ namespace ScanInspect3D.Core.Analysis
                 },
                 i =>
                 {
-                    distances[i] = _surface.DistanceTo(points[i]);
+                    double v = _surface.SignedDistanceTo(points[i]);
+                    signed[i] = v;
+                    distances[i] = Math.Abs(v);
                 });
             }
 
             // ── 2단계: 집계. 항상 순차. 모드와 무관하게 동일한 코드 경로. ──────
-            return Aggregate(distances, tolerance, mode);
+            return Aggregate(distances, signed, tolerance, mode);
         }
 
         /// <summary>
@@ -92,14 +102,14 @@ namespace ScanInspect3D.Core.Analysis
         {
             if (source == null) throw new ArgumentNullException(nameof(source));
             if (tolerance == null) throw new ArgumentNullException(nameof(tolerance));
-            return Aggregate(source.Distances, tolerance, source.Mode);
+            return Aggregate(source.Distances, source.SignedDistances, tolerance, source.Mode);
         }
 
         /// <summary>
         /// 분류와 통계. <b>두 모드가 공유하는 단일 경로</b>라서 집계 결과의 비교 가능성이 유지된다.
         /// </summary>
-        private static AnalysisResult Aggregate(double[] distances, ToleranceSpec tolerance,
-                                                AnalysisMode mode)
+        private static AnalysisResult Aggregate(double[] distances, double[] signedDistances,
+                                                ToleranceSpec tolerance, AnalysisMode mode)
         {
             var classes = new DeviationClass[distances.Length];
 
@@ -127,8 +137,8 @@ namespace ScanInspect3D.Core.Analysis
 
             double mean = sum / distances.Length;
 
-            return new AnalysisResult(distances, classes, mean, max, pass, near, fail,
-                                      tolerance, mode);
+            return new AnalysisResult(distances, signedDistances, classes, mean, max,
+                                      pass, near, fail, tolerance, mode);
         }
 
         private static void ValidateInput(Point3D[] points, ToleranceSpec tolerance)

@@ -16,5 +16,16 @@ namespace ScanInspect3D.Core.Geometry
     {
         /// <summary>점에서 설계 표면까지의 최단 거리 (mm, 항상 0 이상).</summary>
         double DistanceTo(Point3D point);
+
+        /// <summary>
+        /// 부호 있는 편차 (mm). 크기는 <see cref="DistanceTo"/> 와 같고 방향만 더한다.
+        ///
+        /// <b>양수 = 설계면 바깥쪽</b> (재료가 더 있음 / 배관이 설계보다 부풀음)
+        /// <b>음수 = 설계면 안쪽</b> (재료가 모자람 / 배관이 설계보다 들어감)
+        ///
+        /// 합격 판정에는 크기만 쓰지만, 현장에서는 방향이 더 중요할 때가 많다.
+        /// 깎아내면 되는 결함인지, 보강하거나 버려야 하는 결함인지가 갈리기 때문이다.
+        /// </summary>
+        double SignedDistanceTo(Point3D point);
     }
 }

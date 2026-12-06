@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="22" result="Passed" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-06 08:32:12Z" end-time="2026-12-06 08:32:13Z" duration="0.8600622">
+  <test-suite type="TestSuite" id="1032" name="ScanInspect3D" fullname="ScanInspect3D" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-06 08:32:12Z" end-time="2026-12-06 08:32:13Z" duration="0.860062" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1027" name="ScanInspect3D.Tests.PlayMode.dll" fullname="/Users/kim-yujin/Desktop/JYJ/취업 준비/3D Project/ScanInspect3D/Library/ScriptAssemblies/ScanInspect3D.Tests.PlayMode.dll" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-06 08:32:12Z" end-time="2026-12-06 08:32:13Z" duration="0.855545" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="7933" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1028" name="ScanInspect3D" fullname="ScanInspect3D" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-06 08:32:12Z" end-time="2026-12-06 08:32:13Z" duration="0.855212" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1029" name="Tests" fullname="ScanInspect3D.Tests" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-06 08:32:12Z" end-time="2026-12-06 08:32:13Z" duration="0.855040" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1030" name="PlayMode" fullname="ScanInspect3D.Tests.PlayMode" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-06 08:32:12Z" end-time="2026-12-06 08:32:13Z" duration="0.854767" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="InspectionSceneIntegrationTests" fullname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests" classname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-06 08:32:12Z" end-time="2026-12-06 08:32:13Z" duration="0.234156" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1011" name="Analysis_DoesNotMoveVertices" fullname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests.Analysis_DoesNotMoveVertices" methodname="Analysis_DoesNotMoveVertices" classname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests" runstate="Runnable" seed="733799117" result="Passed" start-time="2026-12-06 08:32:12Z" end-time="2026-12-06 08:32:12Z" duration="0.038802" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.8ms upload=1.1ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[Analysis] Sequential | 1,000 pts | mean=2.812mm max=12.973mm | pass=700 near=150 fail=150 (15.00 %) | 정합=미적용 | compute=2.95ms (정합 0.00ms) apply=0.06ms
+]]></output>
+              </test-case>
+              <test-case id="1008" name="Analysis_DoesNotThrowOnMainThread" fullname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests.Analysis_DoesNotThrowOnMainThread" methodname="Analysis_DoesNotThrowOnMainThread" classname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests" runstate="Runnable" seed="744601631" result="Passed" start-time="2026-12-06 08:32:12Z" end-time="2026-12-06 08:32:12Z" duration="0.015704" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[Analysis] Parallel | 1,000 pts | mean=2.812mm max=12.973mm | pass=700 near=150 fail=150 (15.00 %) | 정합=미적용 | compute=3.91ms (정합 0.00ms) apply=0.01ms
+]]></output>
+              </test-case>
+              <test-case id="1013" name="Analysis_WorksAt100kPoints" fullname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests.Analysis_WorksAt100kPoints" methodname="Analysis_WorksAt100kPoints" classname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests" runstate="Runnable" seed="689129028" result="Passed" start-time="2026-12-06 08:32:12Z" end-time="2026-12-06 08:32:12Z" duration="0.036434" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[ScanScene] 100,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=7.7ms upload=2.8ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[Analysis] Sequential | 100,000 pts | mean=2.825mm max=13.000mm | pass=70,000 near=15,000 fail=15,000 (15.00 %) | 정합=미적용 | compute=4.26ms (정합 0.00ms) apply=0.40ms
+[Analysis] Parallel | 100,000 pts | mean=2.825mm max=13.000mm | pass=70,000 near=15,000 fail=15,000 (15.00 %) | 정합=미적용 | compute=2.43ms (정합 0.00ms) apply=0.38ms
+]]></output>
+              </test-case>
+              <test-case id="1009" name="Analysis_WritesClassificationColorsToMesh" fullname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests.Analysis_WritesClassificationColorsToMesh" methodname="Analysis_WritesClassificationColorsToMesh" classname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests" runstate="Runnable" seed="96374018" result="Passed" start-time="2026-12-06 08:32:12Z" end-time="2026-12-06 08:32:12Z" duration="0.011887" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[Analysis] Sequential | 1,000 pts | mean=2.812mm max=12.973mm | pass=700 near=150 fail=150 (15.00 %) | 정합=미적용 | compute=0.18ms (정합 0.00ms) apply=0.01ms
+]]></output>
+              </test-case>
+              <test-case id="1010" name="ColorIndices_MatchClassificationPerPoint" fullname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests.ColorIndices_MatchClassificationPerPoint" methodname="ColorIndices_MatchClassificationPerPoint" classname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests" runstate="Runnable" seed="692251235" result="Passed" start-time="2026-12-06 08:32:12Z" end-time="2026-12-06 08:32:13Z" duration="0.015358" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[Analysis] Sequential | 1,000 pts | mean=2.812mm max=12.973mm | pass=700 near=150 fail=150 (15.00 %) | 정합=미적용 | compute=0.15ms (정합 0.00ms) apply=0.01ms
+]]></output>
+              </test-case>
+              <test-case id="1014" name="DuplicateRun_IsIgnoredWithoutError" fullname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests.DuplicateRun_IsIgnoredWithoutError" methodname="DuplicateRun_IsIgnoredWithoutError" classname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests" runstate="Runnable" seed="590231527" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.029734" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[ScanScene] 100,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=7.6ms upload=2.7ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[Analysis] 이미 실행 중입니다. 중복 실행을 무시합니다.
+[Analysis] Sequential | 100,000 pts | mean=2.825mm max=13.000mm | pass=70,000 near=15,000 fail=15,000 (15.00 %) | 정합=미적용 | compute=5.31ms (정합 0.00ms) apply=0.37ms
+]]></output>
+              </test-case>
+              <test-case id="1012" name="Regenerate_InvalidatesPreviousResult" fullname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests.Regenerate_InvalidatesPreviousResult" methodname="Regenerate_InvalidatesPreviousResult" classname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests" runstate="Runnable" seed="1335026301" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.011410" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[Analysis] Sequential | 1,000 pts | mean=2.812mm max=12.973mm | pass=700 near=150 fail=150 (15.00 %) | 정합=미적용 | compute=0.22ms (정합 0.00ms) apply=0.01ms
+[ScanScene] 10,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.7ms upload=0.2ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+]]></output>
+              </test-case>
+              <test-case id="1002" name="Scene_HasRequiredComponents" fullname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests.Scene_HasRequiredComponents" methodname="Scene_HasRequiredComponents" classname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests" runstate="Runnable" seed="403163081" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.009394" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+]]></output>
+              </test-case>
+              <test-case id="1004" name="Scene_StartsWithGeneratedPoints" fullname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests.Scene_StartsWithGeneratedPoints" methodname="Scene_StartsWithGeneratedPoints" classname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests" runstate="Runnable" seed="50526109" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.008938" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+]]></output>
+              </test-case>
+              <test-case id="1005" name="Scene_StartsWithNoAnalysisResult" fullname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests.Scene_StartsWithNoAnalysisResult" methodname="Scene_StartsWithNoAnalysisResult" classname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests" runstate="Runnable" seed="932449018" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.008794" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+]]></output>
+              </test-case>
+              <test-case id="1006" name="Sequential_ProducesExpectedStatistics" fullname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests.Sequential_ProducesExpectedStatistics" methodname="Sequential_ProducesExpectedStatistics" classname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests" runstate="Runnable" seed="1547013897" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.010249" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[Analysis] Sequential | 1,000 pts | mean=2.812mm max=12.973mm | pass=700 near=150 fail=150 (15.00 %) | 정합=미적용 | compute=0.10ms (정합 0.00ms) apply=0.01ms
+]]></output>
+              </test-case>
+              <test-case id="1007" name="SequentialAndParallel_AgreeInPlayMode" fullname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests.SequentialAndParallel_AgreeInPlayMode" methodname="SequentialAndParallel_AgreeInPlayMode" classname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests" runstate="Runnable" seed="1561190655" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.010069" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[Analysis] Sequential | 1,000 pts | mean=2.812mm max=12.973mm | pass=700 near=150 fail=150 (15.00 %) | 정합=미적용 | compute=0.19ms (정합 0.00ms) apply=0.01ms
+[Analysis] Parallel | 1,000 pts | mean=2.812mm max=12.973mm | pass=700 near=150 fail=150 (15.00 %) | 정합=미적용 | compute=0.30ms (정합 0.00ms) apply=0.01ms
+]]></output>
+              </test-case>
+              <test-case id="1003" name="SerializedReferences_AreAllWired" fullname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests.SerializedReferences_AreAllWired" methodname="SerializedReferences_AreAllWired" classname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests" runstate="Runnable" seed="165860120" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.008629" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+]]></output>
+              </test-case>
+              <test-case id="1015" name="SetTolerance_ReclassifiesWithoutRecomputing" fullname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests.SetTolerance_ReclassifiesWithoutRecomputing" methodname="SetTolerance_ReclassifiesWithoutRecomputing" classname="ScanInspect3D.Tests.PlayMode.InspectionSceneIntegrationTests" runstate="Runnable" seed="1569830966" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.011832" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[Analysis] Sequential | 1,000 pts | mean=2.812mm max=12.973mm | pass=700 near=150 fail=150 (15.00 %) | 정합=미적용 | compute=0.18ms (정합 0.00ms) apply=0.01ms
+[Analysis] 재분류 (거리 재계산 없음) | Sequential | 1,000 pts | mean=2.812mm max=12.973mm | pass=566 near=134 fail=300 (30.00 %)
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1016" name="RegistrationFlowTests" fullname="ScanInspect3D.Tests.PlayMode.RegistrationFlowTests" classname="ScanInspect3D.Tests.PlayMode.RegistrationFlowTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.085394" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1022" name="ColorMode_SignedDeviation_UsesDivergingColors" fullname="ScanInspect3D.Tests.PlayMode.RegistrationFlowTests.ColorMode_SignedDeviation_UsesDivergingColors" methodname="ColorMode_SignedDeviation_UsesDivergingColors" classname="ScanInspect3D.Tests.PlayMode.RegistrationFlowTests" runstate="Runnable" seed="715219597" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.012884" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[ScanScene] 10,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.8ms upload=0.2ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[Analysis] Sequential | 10,000 pts | mean=2.825mm max=12.999mm | pass=7,000 near=1,500 fail=1,500 (15.00 %) | 정합=미적용 | compute=0.48ms (정합 0.00ms) apply=0.05ms
+]]></output>
+              </test-case>
+              <test-case id="1017" name="DefaultState_HasNoMisalignmentAndNoRegistration" fullname="ScanInspect3D.Tests.PlayMode.RegistrationFlowTests.DefaultState_HasNoMisalignmentAndNoRegistration" methodname="DefaultState_HasNoMisalignmentAndNoRegistration" classname="ScanInspect3D.Tests.PlayMode.RegistrationFlowTests" runstate="Runnable" seed="1963545298" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.010067" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[ScanScene] 10,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.8ms upload=0.2ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+]]></output>
+              </test-case>
+              <test-case id="1021" name="Registration_OnAlignedCloud_BarelyChangesResult" fullname="ScanInspect3D.Tests.PlayMode.RegistrationFlowTests.Registration_OnAlignedCloud_BarelyChangesResult" methodname="Registration_OnAlignedCloud_BarelyChangesResult" classname="ScanInspect3D.Tests.PlayMode.RegistrationFlowTests" runstate="Runnable" seed="2042634766" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.017733" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[ScanScene] 10,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.8ms upload=0.2ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[Analysis] Sequential | 10,000 pts | mean=2.825mm max=12.999mm | pass=7,000 near=1,500 fail=1,500 (15.00 %) | 정합=미적용 | compute=0.53ms (정합 0.00ms) apply=0.05ms
+[Analysis] Sequential | 10,000 pts | mean=2.837mm max=13.312mm | pass=7,280 near=1,220 fail=1,500 (15.00 %) | 정합=추정 밀림 0.32mm @ 51.0° (inlier 5,625/10,000, 3회 반복) | compute=5.91ms (정합 4.37ms) apply=0.05ms
+]]></output>
+              </test-case>
+              <test-case id="1018" name="Step1_Baseline_OnlySeededDefectsFail" fullname="ScanInspect3D.Tests.PlayMode.RegistrationFlowTests.Step1_Baseline_OnlySeededDefectsFail" methodname="Step1_Baseline_OnlySeededDefectsFail" classname="ScanInspect3D.Tests.PlayMode.RegistrationFlowTests" runstate="Runnable" seed="1952930086" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.010834" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[ScanScene] 10,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.7ms upload=0.2ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[Analysis] Sequential | 10,000 pts | mean=2.825mm max=12.999mm | pass=7,000 near=1,500 fail=1,500 (15.00 %) | 정합=미적용 | compute=0.42ms (정합 0.00ms) apply=0.05ms
+]]></output>
+              </test-case>
+              <test-case id="1019" name="Step2_Misalignment_CausesMassFailure" fullname="ScanInspect3D.Tests.PlayMode.RegistrationFlowTests.Step2_Misalignment_CausesMassFailure" methodname="Step2_Misalignment_CausesMassFailure" classname="ScanInspect3D.Tests.PlayMode.RegistrationFlowTests" runstate="Runnable" seed="2116302671" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.015520" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[ScanScene] 10,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.8ms upload=0.2ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[Analysis] Sequential | 10,000 pts | mean=2.825mm max=12.999mm | pass=7,000 near=1,500 fail=1,500 (15.00 %) | 정합=미적용 | compute=0.57ms (정합 0.00ms) apply=0.05ms
+[ScanScene] 10,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=1.0ms upload=0.2ms | 설치오차=RigidTransform(dx=9.00 dy=0.00 dz=0.00 mm, tiltX=0.000° tiltZ=0.000°) (구간 색상 — 실제 편차 계산 아님)
+[Analysis] Sequential | 10,000 pts | mean=6.281mm max=12.557mm | pass=2,804 near=867 fail=6,329 (63.29 %) | 정합=미적용 | compute=0.52ms (정합 0.00ms) apply=0.08ms
+]]></output>
+              </test-case>
+              <test-case id="1020" name="Step3_Registration_RestoresBaseline" fullname="ScanInspect3D.Tests.PlayMode.RegistrationFlowTests.Step3_Registration_RestoresBaseline" methodname="Step3_Registration_RestoresBaseline" classname="ScanInspect3D.Tests.PlayMode.RegistrationFlowTests" runstate="Runnable" seed="1828759941" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.017437" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[ScanScene] 10,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.8ms upload=0.2ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[ScanScene] 10,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=1.0ms upload=0.2ms | 설치오차=RigidTransform(dx=9.00 dy=0.00 dz=0.00 mm, tiltX=0.000° tiltZ=0.000°) (구간 색상 — 실제 편차 계산 아님)
+[Analysis] Sequential | 10,000 pts | mean=6.281mm max=12.557mm | pass=2,804 near=867 fail=6,329 (63.29 %) | 정합=미적용 | compute=0.56ms (정합 0.00ms) apply=0.07ms
+[Analysis] Sequential | 10,000 pts | mean=2.837mm max=13.310mm | pass=7,277 near=1,223 fail=1,500 (15.00 %) | 정합=추정 밀림 9.20mm @ 1.5° (inlier 5,625/10,000, 3회 반복) | compute=4.39ms (정합 3.82ms) apply=0.05ms
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1023" name="RuntimeOverheadTests" fullname="ScanInspect3D.Tests.PlayMode.RuntimeOverheadTests" classname="ScanInspect3D.Tests.PlayMode.RuntimeOverheadTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.073367" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1024" name="Measure_DispatchAndMeshUploadOverhead" fullname="ScanInspect3D.Tests.PlayMode.RuntimeOverheadTests.Measure_DispatchAndMeshUploadOverhead" methodname="Measure_DispatchAndMeshUploadOverhead" classname="ScanInspect3D.Tests.PlayMode.RuntimeOverheadTests" runstate="Runnable" seed="980094879" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.072969" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[ScanScene] 100,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=7.6ms upload=2.8ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[Analysis] Parallel | 100,000 pts | mean=2.825mm max=13.000mm | pass=70,000 near=15,000 fail=15,000 (15.00 %) | 정합=미적용 | compute=1.69ms (정합 0.00ms) apply=0.40ms
+[Analysis] Parallel | 100,000 pts | mean=2.825mm max=13.000mm | pass=70,000 near=15,000 fail=15,000 (15.00 %) | 정합=미적용 | compute=1.71ms (정합 0.00ms) apply=0.39ms
+[Analysis] Parallel | 100,000 pts | mean=2.825mm max=13.000mm | pass=70,000 near=15,000 fail=15,000 (15.00 %) | 정합=미적용 | compute=5.60ms (정합 0.00ms) apply=0.35ms
+[Analysis] Parallel | 100,000 pts | mean=2.825mm max=13.000mm | pass=70,000 near=15,000 fail=15,000 (15.00 %) | 정합=미적용 | compute=1.72ms (정합 0.00ms) apply=0.37ms
+[Analysis] Parallel | 100,000 pts | mean=2.825mm max=13.000mm | pass=70,000 near=15,000 fail=15,000 (15.00 %) | 정합=미적용 | compute=5.38ms (정합 0.00ms) apply=0.43ms
+[Analysis] Parallel | 100,000 pts | mean=2.825mm max=13.000mm | pass=70,000 near=15,000 fail=15,000 (15.00 %) | 정합=미적용 | compute=1.58ms (정합 0.00ms) apply=0.39ms
+[Overhead] 100,000점 ×5회 중앙값 | Core 단독 2.398ms | 컨트롤러 경유 1.719ms | 디스패치 차이 -0.679ms | 색상 변환+업로드 0.387ms
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1025" name="ScreenshotCaptureTests" fullname="ScanInspect3D.Tests.PlayMode.ScreenshotCaptureTests" classname="ScanInspect3D.Tests.PlayMode.ScreenshotCaptureTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.460955" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1026" name="Capture_And_VerifyRenderedPixels_100k" fullname="ScanInspect3D.Tests.PlayMode.ScreenshotCaptureTests.Capture_And_VerifyRenderedPixels_100k" methodname="Capture_And_VerifyRenderedPixels_100k" classname="ScanInspect3D.Tests.PlayMode.ScreenshotCaptureTests" runstate="Runnable" seed="120239237" result="Passed" start-time="2026-12-06 08:32:13Z" end-time="2026-12-06 08:32:13Z" duration="0.460570" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Capture] graphicsDeviceType = Metal
+[ScanScene] 1,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=0.1ms upload=0.0ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[ScanScene] 100,000 points | surface=CylinderSurface(R=500mm, L=2000mm, axis=Y, y∈[0,2000]) | seed=20261206 | generate=7.4ms upload=2.6ms | 설치오차=없음 (구간 색상 — 실제 편차 계산 아님)
+[Analysis] Parallel | 100,000 pts | mean=2.825mm max=13.000mm | pass=70,000 near=15,000 fail=15,000 (15.00 %) | 정합=미적용 | compute=1.66ms (정합 0.00ms) apply=0.36ms
+[Capture] Parallel | 100,000 pts | mean=2.825mm max=13.000mm | pass=70,000 near=15,000 fail=15,000 (15.00 %)
+[Capture] 채택 각도 yaw=150° | 배경=RGBA(105, 97, 92, 255) | 그려진 픽셀=946,040 (45.62 %) | 초록=932,403 주황=1,709 빨강=2,623
+[Capture] 저장됨: /Users/kim-yujin/Desktop/JYJ/취업 준비/3D Project/ScanInspect3D/screenshots/03-deviation-analysis-100k.png (175,458 bytes)
+Saving results to: /Users/kim-yujin/Desktop/JYJ/취업 준비/3D Project/ScanInspect3D/docs/records/playmode-step05.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

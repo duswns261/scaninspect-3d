@@ -47,5 +47,16 @@ namespace ScanInspect3D.Core.Models
             Region = region;
             RadialOffset = radialOffset;
         }
+
+        /// <summary>
+        /// 좌표만 바꾼 복사본. 설치 오차(강체 변환)를 입힐 때 쓴다.
+        ///
+        /// <b>Region 과 RadialOffset 은 그대로 둔다.</b> 둘 다 "생성 시점에 어떤 결함을
+        /// 의도했는가"를 가리키는 꼬리표이고, 배관을 통째로 옮긴다고 해서 결함 자체가
+        /// 바뀌지는 않기 때문이다. 다만 설치 오차가 있으면 <b>RadialOffset 이 더 이상
+        /// 설계면까지의 참값 거리가 아니게 된다</b> — 정합 후에만 다시 일치한다.
+        /// </summary>
+        public ScanPoint WithPosition(Point3D position) =>
+            new ScanPoint(position, Region, RadialOffset);
     }
 }

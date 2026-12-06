@@ -28,6 +28,19 @@ namespace ScanInspect3D.Runtime.Controllers
         [SerializeField, Min(1)] private int pointCount = 1000;
         [SerializeField] private int seed = 20261206;
 
+        // 배관이 도면 위치에서 밀리거나 기울어져 설치된 상황을 재현한다.
+        // 형상 결함(찌그러짐)과 달리 배관 자체는 멀쩡하고 위치만 틀어진 경우다.
+        // 현장 정합성 검증에서 실제로 가장 흔한 문제다.
+        // 기본값은 꺼짐이다. 켜진 채로 시작하면 "정합 전/후" 비교의 기준점이 사라지고,
+        // 시드 고정으로 뽑아둔 기대값과도 어긋난다. 시연은 M → A 순서로 보여준다.
+        [Header("설치 오차 (mm / 도) — M 키로 적용/해제")]
+        [SerializeField] private bool applyMisalignment = false;
+        [SerializeField] private float misalignX = 9.0f;
+        [SerializeField] private float misalignY = 0.0f;
+        [SerializeField] private float misalignZ = 0.0f;
+        [SerializeField, Range(-2f, 2f)] private float tiltXDegrees = 0.0f;
+        [SerializeField, Range(-2f, 2f)] private float tiltZDegrees = 0.0f;
+
         [Header("씬 참조")]
         [SerializeField] private PointCloudRenderer pointCloudRenderer;
         [SerializeField] private DesignCylinderView designCylinder;
@@ -52,6 +65,26 @@ namespace ScanInspect3D.Runtime.Controllers
 
         /// <summary>점군이 다시 생성될 때 알린다. 분석 결과를 무효화하는 데 쓴다.</summary>
         public event System.Action PointsRegenerated;
+
+        /// <summary>
+        /// 현재 적용 중인 설치 오차. 해제 상태면 항등 변환.
+        /// <b>분석기는 이 값을 모른다</b> — 정합 추정이 스스로 알아내야 하는 참값이다.
+        /// </summary>
+        public RigidTransform Misalignment => applyMisalignment
+            ? new RigidTransform(misalignX, misalignY, misalignZ,
+                                 tiltXDegrees, tiltZDegrees, lengthMm / 2.0)
+            : RigidTransform.Identity;
+
+        /// <summary>설치 오차가 적용된 상태인가.</summary>
+        public bool IsMisaligned => applyMisalignment && !Misalignment.IsIdentity;
+
+        /// <summary>설치 오차 적용을 켜고 끈다.</summary>
+        public void SetMisalignmentEnabled(bool enabled)
+        {
+            if (applyMisalignment == enabled) return;
+            applyMisalignment = enabled;
+            Regenerate();
+        }
 
         private void Start()
         {
@@ -78,6 +111,10 @@ namespace ScanInspect3D.Runtime.Controllers
             if (Input.GetKeyDown(KeyCode.Alpha1)) SetPointCount(1_000);
             if (Input.GetKeyDown(KeyCode.Alpha2)) SetPointCount(10_000);
             if (Input.GetKeyDown(KeyCode.Alpha3)) SetPointCount(100_000);
+            if (Input.GetKeyDown(KeyCode.Alpha4)) SetPointCount(1_000_000);
+
+            // 설치 오차 적용/해제
+            if (Input.GetKeyDown(KeyCode.M)) SetMisalignmentEnabled(!applyMisalignment);
         }
 
         public void SetPointCount(int count)
@@ -97,6 +134,18 @@ namespace ScanInspect3D.Runtime.Controllers
 
             var sw = System.Diagnostics.Stopwatch.StartNew();
             _points = generator.Generate(pointCount);
+
+            // 설치 오차를 점군에 입힌다. 생성기는 설계 좌표계에서 점을 만들고,
+            // 여기서 "실제로 설치된 위치"로 옮긴다. 스캐너가 보는 것은 이쪽이다.
+            RigidTransform misalignment = Misalignment;
+            if (!misalignment.IsIdentity)
+            {
+                for (int i = 0; i < _points.Length; i++)
+                {
+                    _points[i] = _points[i].WithPosition(misalignment.Apply(_points[i].Position));
+                }
+            }
+
             sw.Stop();
             double generateMs = sw.Elapsed.TotalMilliseconds;
 
@@ -130,7 +179,8 @@ namespace ScanInspect3D.Runtime.Controllers
 
             Debug.Log(
                 $"[ScanScene] {_points.Length:N0} points | surface={_surface} | seed={seed} | " +
-                $"generate={generateMs:F1}ms upload={sw.Elapsed.TotalMilliseconds:F1}ms " +
+                $"generate={generateMs:F1}ms upload={sw.Elapsed.TotalMilliseconds:F1}ms | " +
+                $"설치오차={(IsMisaligned ? Misalignment.ToString() : "없음")} " +
                 $"(구간 색상 — 실제 편차 계산 아님)");
 
             PointsRegenerated?.Invoke();

@@ -23,6 +23,12 @@ namespace ScanInspect3D.Core.Analysis
         /// <summary>점별 편차 (mm). 입력 배열과 같은 순서·길이.</summary>
         public double[] Distances { get; }
 
+        /// <summary>
+        /// 점별 <b>부호 있는</b> 편차 (mm). 크기는 <see cref="Distances"/> 와 같다.
+        /// 양수 = 설계면 바깥, 음수 = 안쪽. 판정에는 쓰이지 않고 시각화에만 쓴다.
+        /// </summary>
+        public double[] SignedDistances { get; }
+
         /// <summary>점별 판정. Distances 와 같은 순서·길이.</summary>
         public DeviationClass[] Classes { get; }
 
@@ -44,12 +50,14 @@ namespace ScanInspect3D.Core.Analysis
         public ToleranceSpec Tolerance { get; }
         public AnalysisMode Mode { get; }
 
-        internal AnalysisResult(double[] distances, DeviationClass[] classes,
+        internal AnalysisResult(double[] distances, double[] signedDistances,
+                                DeviationClass[] classes,
                                 double meanDeviation, double maxDeviation,
                                 int passCount, int nearLimitCount, int failCount,
                                 ToleranceSpec tolerance, AnalysisMode mode)
         {
             Distances = distances ?? throw new ArgumentNullException(nameof(distances));
+            SignedDistances = signedDistances ?? throw new ArgumentNullException(nameof(signedDistances));
             Classes = classes ?? throw new ArgumentNullException(nameof(classes));
             MeanDeviation = meanDeviation;
             MaxDeviation = maxDeviation;

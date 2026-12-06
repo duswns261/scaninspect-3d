@@ -1,6 +1,6 @@
 # ScanInspect 3D
 
-플랜트 배관의 **시공 정합성 검증** PoC. 설계 형상과 3D 스캔 점군을 비교해
+플랜트 배관의 **시공 정합성 검증** PoC. 설계 형상과 3D 스캔 포인트 클라우드를 비교해
 어디가 얼마나 틀어졌는지 계산하고, 설치 오차를 추정해 보정한 뒤 다시 판정한다.
 
 **v0.2.0** · Unity 6.3 LTS (6000.3.30f1) · Built-In Render Pipeline · Apple Silicon (macOS)
